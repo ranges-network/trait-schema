@@ -1,3 +1,5 @@
+set -e
+
 echo "** build OWL file from schema **"
 build-owl.sh
 
