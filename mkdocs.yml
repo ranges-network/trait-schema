@@ -12,6 +12,7 @@ plugins:
 markdown_extensions:
   - admonition
   - tables
+  - md_in_html # gen-doc wraps page content in <div markdown="1">
   - pymdownx.magiclink
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
