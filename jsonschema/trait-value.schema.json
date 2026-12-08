@@ -1,31 +1,78 @@
 {
     "$defs": {
+        "EarEnum": {
+            "description": "An enumeration for body-parts ear lengths are measured from.",
+            "enum": [
+                "crown",
+                "notch"
+            ],
+            "title": "EarEnum",
+            "type": "string"
+        },
+        "EmbryoEnum": {
+            "description": "An enumeration for body-parts embryo lengths are measured from.",
+            "enum": [
+                "crown"
+            ],
+            "title": "EmbryoEnum",
+            "type": "string"
+        },
+        "HindFootEnum": {
+            "description": "An enumeration for body-parts hind foot lengths are measured from.",
+            "enum": [
+                "claw"
+            ],
+            "title": "HindFootEnum",
+            "type": "string"
+        },
+        "ThumbEnum": {
+            "description": "An enumeration for body-parts thumb lengths are measured from.",
+            "enum": [
+                "claw"
+            ],
+            "title": "ThumbEnum",
+            "type": "string"
+        },
         "TraitValue": {
             "additionalProperties": false,
             "description": "",
             "properties": {
+                "age": {
+                    "description": "A general description of the age.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "age_class": {
+                    "description": "The age class, reproductive stage, life stage of the biological individual (e.g., juvenile, adult, eft, nymph, etc.).         ",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "body_mass": {
-                    "description": "The mass of specimen having the trait.",
+                    "description": "The mass of the body.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "body_mass_ambiguous": {
-                    "description": "Specifies if the recorded body mass is ambiguous.",
+                "calcar_length": {
+                    "description": "Length of a spur of cartilage arising from inner side of ankle and running along part of outer interfemoral membrane in bats.",
                     "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "body_mass_units_inferred": {
-                    "description": "Specifies if the body mass units were inferred. ",
-                    "type": [
-                        "boolean",
+                        "number",
                         "null"
                     ]
                 },
                 "catalogNumber": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "colors": {
+                    "description": "A description of colors.",
                     "type": [
                         "string",
                         "null"
@@ -65,26 +112,23 @@
                         "null"
                     ]
                 },
-                "ear_from_notch": {
-                    "description": "Length of the ear from the notch to the tip.",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
-                },
                 "ear_length": {
-                    "description": "The length of an external ear.",
+                    "description": "The length of the external ear.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "ear_length_units_inferred": {
-                    "description": "Specifies if the ear length units were inferred. ",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
+                "ear_length_measured_from": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EarEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The position of the external ear from which the length was measured (typically from either the crown of head or the notch of ear to the tip of ear)."
                 },
                 "embryo_count": {
                     "description": "The number of embryos observed in uterus.",
@@ -93,19 +137,65 @@
                         "null"
                     ]
                 },
+                "embryo_count_1": {
+                    "description": "The number of embryos observed in one horn of uterus.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "embryo_count_1_side": {
+                    "description": "The side of the uterus where embryo(s) were observed.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "embryo_count_2": {
+                    "description": "The number of embryos observed in one horn of uterus.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "embryo_count_2_side": {
+                    "description": "The side of the uterus where embryo(s) were observed.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "embryo_count_females": {
+                    "description": "The number of embryos that are female. ",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "embryo_count_males": {
+                    "description": "The number of embryos that are male.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "embryo_length": {
-                    "description": "The length of an embryo.",
+                    "description": "The length of the embryo.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "embryo_size_units_inferred": {
-                    "description": "Specifies if the embryo size units were inferred. ",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
+                "embryo_length_measured_from": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EmbryoEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Positions of embryos from which the length was measured (crown of head to rump)."
                 },
                 "family": {
                     "type": [
@@ -120,7 +210,7 @@
                     ]
                 },
                 "forearm_length": {
-                    "description": "The length of a forearm.",
+                    "description": "The length of forelimb from the elbow and the wrist.",
                     "type": [
                         "number",
                         "null"
@@ -133,25 +223,22 @@
                     ]
                 },
                 "hind_foot_length": {
-                    "description": "The lengh of a hindfoot.",
+                    "description": "The length of hindfoot.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "hind_foot_length_units_inferred": {
-                    "description": "Specifies if the hind foot length units were inferred. ",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "hind_foot_with_claw": {
-                    "description": "A length measurement of a hindfoot that includes the nail.",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
+                "hind_foot_length_includes": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/HindFootEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The part(s) included in the hind_foot_length measurement (typically from the back of the ankle to either the base or tip of the longest claw). "
                 },
                 "institutionCode": {
                     "type": [
@@ -160,14 +247,28 @@
                     ]
                 },
                 "lactation": {
-                    "description": "Secretion or expression of milk from the mammary glands.",
+                    "description": "Secreting or expressing milk from the mammary gland(s).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "lactation_description": {
+                    "description": "A description of the secretion or expression of milk from the mammary glands.",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "life_stage": {
-                    "description": "The age class or life stage of the dwc:Organism(s) at the time the dwc:Occurrence was recorded.",
+                    "description": "The developmental stage of the life cycle of the organism represented.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "molt_condition": {
+                    "description": "A description of molt stage or condition.",
                     "type": [
                         "string",
                         "null"
@@ -180,17 +281,31 @@
                         "null"
                     ]
                 },
-                "nipple": {
-                    "description": "The morphology of the specimen's nipple(s).",
+                "nipple_count": {
+                    "description": "The number of nipples observed.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "nipple_description": {
+                    "description": "The state or condition of the nipple(s).  ",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
-                "nipple_count": {
-                    "description": "The number of nipples the specimen has.",
+                "nipple_size": {
+                    "description": "The degree of lactational enlargement of the female nipple(s).",
                     "type": [
-                        "integer",
+                        "string",
+                        "null"
+                    ]
+                },
+                "numeric_age": {
+                    "description": "The age of specimen given as a numeric value plus units.",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -213,8 +328,127 @@
                         "null"
                     ]
                 },
+                "ovary_description": {
+                    "description": "The state or condition of the ovary(ies).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ovary_length_1": {
+                    "description": "The length of an ovary.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "ovary_length_1_side": {
+                    "description": "The side of location of the ovary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ovary_length_2": {
+                    "description": "The length of an ovary.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "ovary_length_2_side": {
+                    "description": "The side of location of the ovary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ovary_width_1": {
+                    "description": "The width of an ovary.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "ovary_width_1_side": {
+                    "description": "The side of location of the ovary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ovary_width_2": {
+                    "description": "The width of an ovary.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "ovary_width_2_side": {
+                    "description": "The side of location of the ovary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "parity": {
+                    "description": "The number of times that a viviparous organism has given birth.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "placental_scar_count": {
+                    "description": "Number of placental scars observed in uterus.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "placental_scar_count_1": {
+                    "description": "Number of placental scars observed in one horn of the uterus.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "placental_scar_count_1_side": {
+                    "description": "The side of the placenta on which placental scars are observed.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "placental_scar_count_2": {
+                    "description": "Number of placental scars observed in one horn of theuterus.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "placental_scar_count_2_side": {
+                    "description": "The side of the placenta on which placental scars are observed.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "placental_scars_present": {
+                    "description": "A description of the presence of sites of former embryo implantation in the uterus, appearing as pigmented areas.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "pregnancy": {
-                    "description": "The specimen's uterus contains a developing embryo, fetus, or unborn offspring.",
+                    "description": "Contains a developing embryo, fetus, or unborn offspring.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reproductive_data": {
+                    "description": "A general description of reproductive data.",
                     "type": [
                         "string",
                         "null"
@@ -227,7 +461,7 @@
                     ]
                 },
                 "sex": {
-                    "description": "The biological sex of the specimen.",
+                    "description": "The sex of the organism.",
                     "type": [
                         "string",
                         "null"
@@ -247,91 +481,116 @@
                     ]
                 },
                 "tail_length": {
-                    "description": "The length of the specimen's tail.",
+                    "description": "The length of tail vertebrae.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "tail_length_estimated": {
-                    "description": "Specifies if the tail length was estimated.",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "tail_length_units_inferred": {
-                    "description": "Specifies if the tail length units were inferred. ",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "testicle_description": {
-                    "description": "The morphology of a testis.",
+                "testis_description": {
+                    "description": "The state or condition of the testes.",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
-                "testicle_length": {
-                    "description": "The length of the long axis of testis spheroid.",
+                "testis_length_1": {
+                    "description": "The length of the long axis of one male gonad spheroid.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "testicle_size_units_inferred": {
-                    "description": "Specifies if the testis size units were inferred. ",
+                "testis_length_1_side": {
+                    "description": "The side of location of the gonad spheroid.",
                     "type": [
-                        "boolean",
+                        "string",
                         "null"
                     ]
                 },
-                "testicle_width": {
-                    "description": "The length of the short axis of testis spheroid (perpendicular to long axis at midpoint).",
+                "testis_length_2": {
+                    "description": "The length of the long axis of one male gonad spheroid.",
                     "type": [
                         "number",
                         "null"
                     ]
+                },
+                "testis_length_2_side": {
+                    "description": "The side of location of the gonad spheroid.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "testis_position": {
+                    "description": "Degree of descent of the male gonad(s).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "testis_width_1": {
+                    "description": "The width of the short axis of one male gonad spheroid.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "testis_width_1_side": {
+                    "description": "The side of location of the gonad spheroid.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "testis_width_2": {
+                    "description": "The width of the short axis of one male gonad spheroid.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "testis_width_2_side": {
+                    "description": "The side of location of the gonad spheroid.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "thumb_length": {
+                    "description": "The length of first digit of forelimb (pollex). ",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "thumb_length_includes": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ThumbEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw)."
                 },
                 "total_length": {
-                    "description": "Total length of the specimen. Fish:Total length (TL) is the length of a fish measured from the tip of the snout to tip of the longest lobe of caudal fin. Measurement done with caudal fin lobes compressed and measured at midline.",
+                    "description": "The anterior-posterior length of the body from the tip of the snout to the end of the tail vertebrae.",
                     "type": [
                         "number",
-                        "null"
-                    ]
-                },
-                "total_length_ambiguous": {
-                    "description": "Specifies if the total length recorded is ambiguous.",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "total_length_estimated": {
-                    "description": "Specifies if the total length was estimated.",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "total_length_units_inferred": {
-                    "description": "Specifies if the total length units were inferred. ",
-                    "type": [
-                        "boolean",
                         "null"
                     ]
                 },
                 "tragus_length": {
-                    "description": "The length of the specimen's tragus.",
+                    "description": "The length of a pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus.",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
-                "vagina": {
-                    "description": "The degree of perforation of the female vagina.",
+                "vagina_state": {
+                    "description": "The state or condition of the vagina.",
                     "type": [
                         "string",
                         "null"
@@ -352,8 +611,9 @@
     "$id": "https://w3id.org/FOVT/linkml/traitvalue",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "metamodel_version": "1.7.0",
+    "metamodel_version": "1.12.0",
     "title": "traitvalue",
     "type": "object",
     "version": null
 }
+

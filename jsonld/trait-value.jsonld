@@ -23,6 +23,10 @@
       "prefix_reference": "http://purl.obolibrary.org/obo/OBA_"
     },
     {
+      "prefix_prefix": "OBI",
+      "prefix_reference": "http://purl.obolibrary.org/obo/OBI_"
+    },
+    {
       "prefix_prefix": "GO",
       "prefix_reference": "http://purl.obolibrary.org/obo/GO_"
     },
@@ -51,7 +55,7 @@
       "definition_uri": "https://w3id.org/linkml/String",
       "description": "A character string",
       "notes": [
-        "In RDF serializations, a slot with range of string is treated as a literal or type xsd:string.   If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"string\"."
+        "In RDF serializations, a slot with range of string is treated as a literal or type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"string\"."
       ],
       "from_schema": "https://w3id.org/linkml/types",
       "imported_from": "linkml:types",
@@ -355,6 +359,65 @@
       "@type": "TypeDefinition"
     }
   ],
+  "enums": [
+    {
+      "name": "ear_enum",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#EarEnum",
+      "description": "An enumeration for body-parts ear lengths are measured from.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "permissible_values": [
+        {
+          "text": "crown",
+          "description": "Upper portion of the skull that excludes the mandible (when present in the organism), specifically the point where the cranium meets the ear toward the top of the skull.",
+          "meaning": "http://purl.obolibrary.org/obo/UBERON_0003128"
+        },
+        {
+          "text": "notch",
+          "description": "A surface structure that is the narrowed downward continuation of the conchal space bounded anteriorly by the borders of the tragus, posteriorly by theantitragus, and along its lower lateral margins and inferior boundary by the connection between the first two.",
+          "meaning": "http://purl.obolibrary.org/obo/UBERON_0036212"
+        }
+      ]
+    },
+    {
+      "name": "embryo_enum",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#EmbryoEnum",
+      "description": "An enumeration for body-parts embryo lengths are measured from.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "permissible_values": [
+        {
+          "text": "crown",
+          "description": "The top of the head.",
+          "meaning": "http://purl.obolibrary.org/obo/UBERON_1000019"
+        }
+      ]
+    },
+    {
+      "name": "hind_foot_enum",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#HindFootEnum",
+      "description": "An enumeration for body-parts hind foot lengths are measured from.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "permissible_values": [
+        {
+          "text": "claw",
+          "description": "A horn-like keratin structure covering the dorsal aspect of the terminal phalanges of fingers and toes.",
+          "meaning": "http://purl.obolibrary.org/obo/UBERON_0001705"
+        }
+      ]
+    },
+    {
+      "name": "thumb_enum",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ThumbEnum",
+      "description": "An enumeration for body-parts thumb lengths are measured from.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "permissible_values": [
+        {
+          "text": "claw",
+          "description": "A horn-like keratin structure covering the dorsal aspect of the terminal phalanges of fingers and toes.",
+          "meaning": "http://purl.obolibrary.org/obo/UBERON_0001705"
+        }
+      ]
+    }
+  ],
   "slots": [
     {
       "name": "occurrenceID",
@@ -581,6 +644,53 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "age",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#age",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf PATO:0000011",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A general description of the age.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/PATO_0000011",
+        "http://purl.obolibrary.org/obo/PATO_0001486"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#age",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "age_class",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#age_class",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000105",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The age class, reproductive stage, life stage of the biological individual (e.g., juvenile, adult, eft, nymph, etc.).         ",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000105"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#age_class",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "body_mass",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#body_mass",
       "annotations": [
@@ -590,7 +700,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The mass of specimen having the trait.",
+      "description": "The mass of the body.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://purl.obolibrary.org/obo/OBA_VT0001259"
@@ -604,49 +714,50 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "body_mass_ambiguous",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#body_mass_ambiguous",
-      "description": "Specifies if the recorded body mass is ambiguous.",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#body_mass_ambiguous",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "body_mass_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#body_mass_units_inferred",
-      "description": "Specifies if the body mass units were inferred. ",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#body_mass_units_inferred",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "ear_from_notch",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_from_notch",
+      "name": "calcar_length",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#calcar_length",
       "annotations": [
         {
           "tag": "pun_as",
-          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0000005",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000000",
           "@type": "Annotation"
         }
       ],
-      "description": "Length of the ear from the notch to the tip.",
+      "description": "Length of a spur of cartilage arising from inner side of ankle and running along part of outer interfemoral membrane in bats.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_from_notch",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000000",
+        "http://purl.obolibrary.org/obo/UBERON_0010869"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#calcar_length",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
       "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "colors",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#colors",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf PATO:0000014",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A description of colors.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/PATO_0000014"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#colors",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -659,10 +770,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The length of an external ear.",
+      "description": "The length of the external ear.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_0003426"
+        "http://purl.obolibrary.org/obo/OBA_0003426",
+        "http://purl.obolibrary.org/obo/FOVT_0000005",
+        "http://purl.obolibrary.org/obo/FOVT_0000011",
+        "http://purl.obolibrary.org/obo/UBERON_0001690"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_length",
       "owner": "TraitValue",
@@ -673,16 +787,22 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "ear_length_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_length_units_inferred",
-      "description": "Specifies if the ear length units were inferred. ",
+      "name": "ear_length_measured_from",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from",
+      "description": "The position of the external ear from which the length was measured (typically from either the crown of head or the notch of ear to the tip of ear).",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_length_units_inferred",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_0003426",
+        "http://purl.obolibrary.org/obo/FOVT_0000005",
+        "http://purl.obolibrary.org/obo/FOVT_0000011",
+        "http://purl.obolibrary.org/obo/UBERON_0001690"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
-      "range": "boolean",
+      "range": "ear_enum",
       "@type": "SlotDefinition"
     },
     {
@@ -691,7 +811,7 @@
       "annotations": [
         {
           "tag": "pun_as",
-          "value": "rdf:type owl:Class; rdfs:subClassOf  UBERON:0000995",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002",
           "@type": "Annotation"
         }
       ],
@@ -699,7 +819,10 @@
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://purl.obolibrary.org/obo/UBERON_0000995",
-        "http://purl.obolibrary.org/obo/UBERON_0009098"
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count",
       "owner": "TraitValue",
@@ -710,10 +833,189 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "embryo_count_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of embryos observed in one horn of uterus.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "embryo_count_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0002247",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of the uterus where embryo(s) were observed.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/UBERON_0002247"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "embryo_count_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of embryos observed in one horn of uterus.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "embryo_count_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0002247",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of the uterus where embryo(s) were observed.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/UBERON_0002247"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "embryo_count_females",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000016",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of embryos that are female. ",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/FOVT_1000016"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "embryo_count_males",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000017",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of embryos that are male.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0009098",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/FOVT_1000017"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "embryo_length",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_length",
-      "description": "The length of an embryo.",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000010",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The length of the embryo.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/FOVT_1000010",
+        "http://purl.obolibrary.org/obo/FOVT_1000008",
+        "http://purl.obolibrary.org/obo/FOVT_1000009"
+      ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_length",
       "owner": "TraitValue",
       "domain_of": [
@@ -723,16 +1025,22 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "embryo_size_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_size_units_inferred",
-      "description": "Specifies if the embryo size units were inferred. ",
+      "name": "embryo_length_measured_from",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from",
+      "description": "Positions of embryos from which the length was measured (crown of head to rump).",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_size_units_inferred",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000922",
+        "http://purl.obolibrary.org/obo/FOVT_1000010",
+        "http://purl.obolibrary.org/obo/FOVT_1000008",
+        "http://purl.obolibrary.org/obo/FOVT_1000009"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
-      "range": "boolean",
+      "range": "embryo_enum",
       "@type": "SlotDefinition"
     },
     {
@@ -745,7 +1053,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The length of a forearm.",
+      "description": "The length of forelimb from the elbow and the wrist.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://purl.obolibrary.org/obo/FOVT_0001379"
@@ -768,10 +1076,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The lengh of a hindfoot.",
+      "description": "The length of hindfoot.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_1000049"
+        "http://purl.obolibrary.org/obo/OBA_1000049",
+        "http://purl.obolibrary.org/obo/UBERON_0002387"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length",
       "owner": "TraitValue",
@@ -782,50 +1091,64 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "hind_foot_length_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_units_inferred",
-      "description": "Specifies if the hind foot length units were inferred. ",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_units_inferred",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "hind_foot_with_claw",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_with_claw",
-      "annotations": [
-        {
-          "tag": "pun_as",
-          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0000003",
-          "@type": "Annotation"
-        }
-      ],
-      "description": "A length measurement of a hindfoot that includes the nail.",
+      "name": "hind_foot_length_includes",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes",
+      "description": "The part(s) included in the hind_foot_length measurement (typically from the back of the ankle to either the base or tip of the longest claw). ",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/FOVT_0000003"
+        "http://purl.obolibrary.org/obo/OBA_1000049",
+        "http://purl.obolibrary.org/obo/UBERON_0002387"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_with_claw",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
-      "range": "float",
+      "range": "hind_foot_enum",
       "@type": "SlotDefinition"
     },
     {
       "name": "lactation",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#lactation",
-      "description": "Secretion or expression of milk from the mammary glands.",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf GO:0007595",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Secreting or expressing milk from the mammary gland(s).",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/UBERON_0001911"
+        "http://purl.obolibrary.org/obo/UBERON_0001911",
+        "http://purl.obolibrary.org/obo/GO_0007595"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#lactation",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "lactation_description",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#lactation_description",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001882",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A description of the secretion or expression of milk from the mammary glands.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0001911",
+        "http://purl.obolibrary.org/obo/GO_0007595",
+        "http://purl.obolibrary.org/obo/OBA_VT0001882"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#lactation_description",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
@@ -843,11 +1166,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The age class or life stage of the dwc:Organism(s) at the time the dwc:Occurrence was recorded.",
+      "description": "The developmental stage of the life cycle of the organism represented.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://rs.tdwg.org/dwc/terms/lifeStage",
-        "http://purl.obolibrary.org/obo/UBERON_0000105"
+        "http://purl.obolibrary.org/obo/UBERON_0000105",
+        "http://purl.obolibrary.org/obo/PATO_0000011",
+        "http://purl.obolibrary.org/obo/PATO_0001486"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#life_stage",
       "owner": "TraitValue",
@@ -858,26 +1183,53 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "mammary_count",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#mammary_count",
-      "description": "The number of mammary glands present in the specimen.",
+      "name": "molt_condition",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#molt_condition",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0000427",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A description of molt stage or condition.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/UBERON_0001911"
+        "http://purl.obolibrary.org/obo/GO_0044851",
+        "http://purl.obolibrary.org/obo/GO_0042303",
+        "http://purl.obolibrary.org/obo/GO_0022404",
+        "http://purl.obolibrary.org/obo/OBA_VT0000427"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#mammary_count",
-      "range": "integer",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#molt_condition",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
-      "name": "nipple",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple",
-      "description": "The morphology of the specimen's nipple(s).",
+      "name": "nipple_description",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple_description",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0006078",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The state or condition of the nipple(s).  ",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_VT0006078"
+        "http://purl.obolibrary.org/obo/UBERON_0001911",
+        "http://purl.obolibrary.org/obo/OBA_VT0006078",
+        "http://purl.obolibrary.org/obo/OBA_0002334",
+        "http://purl.obolibrary.org/obo/OBA_VT0100028",
+        "http://purl.obolibrary.org/obo/OBA_VT1000205",
+        "http://purl.obolibrary.org/obo/OBA_0002336",
+        "http://purl.obolibrary.org/obo/OBA_VT1000206"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple_description",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
@@ -888,7 +1240,14 @@
     {
       "name": "nipple_count",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple_count",
-      "description": "The number of nipples the specimen has.",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT1000206",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of nipples observed.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://purl.obolibrary.org/obo/OBA_VT1000206"
@@ -902,20 +1261,500 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "nipple_size",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple_size",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:0002334",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The degree of lactational enlargement of the female nipple(s).",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_0002334",
+        "http://purl.obolibrary.org/obo/OBA_VT0006078",
+        "http://purl.obolibrary.org/obo/OBA_VT0100028",
+        "http://purl.obolibrary.org/obo/OBA_VT1000205"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#nipple_size",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "numeric_age",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#numeric_age",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf PATO:0001486",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The age of specimen given as a numeric value plus units.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/PATO_0001486",
+        "http://purl.obolibrary.org/obo/PATO_0000011"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#numeric_age",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_description",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_description",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001126",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The state or condition of the ovary(ies).",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000990",
+        "http://purl.obolibrary.org/obo/FOVT_0001062",
+        "http://purl.obolibrary.org/obo/FOVT_0001371",
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0010375",
+        "http://purl.obolibrary.org/obo/OBA_VT1000641",
+        "http://purl.obolibrary.org/obo/OBA_1000545",
+        "http://purl.obolibrary.org/obo/OBA_VT0001127",
+        "http://purl.obolibrary.org/obo/FOVT_0001064",
+        "http://purl.obolibrary.org/obo/FOVT_0001063"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_description",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_length_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001062",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The length of an ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001062",
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/FOVT_0001064",
+        "http://purl.obolibrary.org/obo/FOVT_0001063",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/OBA_VT0001127",
+        "http://purl.obolibrary.org/obo/OBA_1000545"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_length_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/FOVT_0001062",
+        "http://purl.obolibrary.org/obo/FOVT_0001064",
+        "http://purl.obolibrary.org/obo/FOVT_0001063"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_length_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001062",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The length of an ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001062",
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/FOVT_0001064",
+        "http://purl.obolibrary.org/obo/FOVT_0001063",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/OBA_VT0001127",
+        "http://purl.obolibrary.org/obo/OBA_1000545"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_length_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/FOVT_0001062",
+        "http://purl.obolibrary.org/obo/FOVT_0001064",
+        "http://purl.obolibrary.org/obo/FOVT_0001063"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_width_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001371",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The width of an ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001371",
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/OBA_VT0001127",
+        "http://purl.obolibrary.org/obo/OBA_1000545"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_width_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/FOVT_0001371"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_width_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001371",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The width of an ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001371",
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/OBA_VT0001127",
+        "http://purl.obolibrary.org/obo/OBA_1000545"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "ovary_width_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the ovary.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000992",
+        "http://purl.obolibrary.org/obo/OBA_VT0001126",
+        "http://purl.obolibrary.org/obo/FOVT_0001371"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "parity",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#parity",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf PATO:0002370",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The number of times that a viviparous organism has given birth.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/PATO_0002370",
+        "http://purl.obolibrary.org/obo/GO_0007565",
+        "http://purl.obolibrary.org/obo/OBI_0002394"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#parity",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scar_count",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Number of placental scars observed in uterus.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scar_count_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Number of placental scars observed in one horn of the uterus.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scar_count_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000024",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of the placenta on which placental scars are observed.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/FOVT_1000024"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scar_count_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Number of placental scars observed in one horn of theuterus.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scar_count_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000024",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of the placenta on which placental scars are observed.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/FOVT_1000024"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "placental_scars_present",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001711",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A description of the presence of sites of former embryo implantation in the uterus, appearing as pigmented areas.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_1000019",
+        "http://purl.obolibrary.org/obo/FOVT_1000018",
+        "http://purl.obolibrary.org/obo/UBERON_0000995",
+        "http://purl.obolibrary.org/obo/OBA_VT0001711"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "pregnancy",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#pregnancy",
       "annotations": [
         {
           "tag": "pun_as",
-          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000995",
+          "value": "rdf:type owl:Class; rdfs:subClassOf GO:0007565",
           "@type": "Annotation"
         }
       ],
-      "description": "The specimen's uterus contains a developing embryo, fetus, or unborn offspring.",
+      "description": "Contains a developing embryo, fetus, or unborn offspring.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
         "http://purl.obolibrary.org/obo/UBERON_0000995",
-        "http://purl.obolibrary.org/obo/GO_0007565"
+        "http://purl.obolibrary.org/obo/GO_0007565",
+        "http://purl.obolibrary.org/obo/OBI_0002394"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#pregnancy",
       "owner": "TraitValue",
@@ -926,12 +1765,44 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "sex",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#sex",
-      "description": "The biological sex of the specimen.",
+      "name": "reproductive_data",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#reproductive_data",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000005",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "A general description of reproductive data.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/PATO_0000047"
+        "http://purl.obolibrary.org/obo/FOVT_1000005",
+        "http://purl.obolibrary.org/obo/UBERON_0000990"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#reproductive_data",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "sex",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#sex",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf PATO:0000047",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The sex of the organism.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/PATO_0000047",
+        "http://purl.obolibrary.org/obo/UBERON_0000990"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#sex",
       "owner": "TraitValue",
@@ -951,10 +1822,12 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The length of the specimen's tail.",
+      "description": "The length of tail vertebrae.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_VT0002758"
+        "http://purl.obolibrary.org/obo/OBA_VT0002758",
+        "http://purl.obolibrary.org/obo/UBERON_0002415",
+        "http://purl.obolibrary.org/obo/OBA_VT0003456"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#tail_length",
       "owner": "TraitValue",
@@ -965,34 +1838,8 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "tail_length_estimated",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#tail_length_estimated",
-      "description": "Specifies if the tail length was estimated.",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#tail_length_estimated",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "tail_length_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#tail_length_units_inferred",
-      "description": "Specifies if the tail length units were inferred. ",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#tail_length_units_inferred",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "testicle_description",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_description",
+      "name": "testis_description",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_description",
       "annotations": [
         {
           "tag": "pun_as",
@@ -1000,12 +1847,23 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The morphology of a testis.",
+      "description": "The state or condition of the testes.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/UBERON_0000079",
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/FOVT_0001057",
+        "http://purl.obolibrary.org/obo/FOVT_0001368",
+        "http://purl.obolibrary.org/obo/OBA_0004147",
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/FOVT_0001059",
+        "http://purl.obolibrary.org/obo/FOVT_0001058",
+        "http://purl.obolibrary.org/obo/FOVT_1000006",
+        "http://purl.obolibrary.org/obo/FOVT_1000007",
         "http://purl.obolibrary.org/obo/OBA_VT0001146"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_description",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_description",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
@@ -1014,8 +1872,8 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "testicle_length",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_length",
+      "name": "testis_length_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_1",
       "annotations": [
         {
           "tag": "pun_as",
@@ -1023,12 +1881,16 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The length of the long axis of testis spheroid.",
+      "description": "The length of the long axis of one male gonad spheroid.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/FOVT_0001057"
+        "http://purl.obolibrary.org/obo/FOVT_0001057",
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/FOVT_0001059",
+        "http://purl.obolibrary.org/obo/FOVT_0001058",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_length",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_1",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
@@ -1037,21 +1899,87 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "testicle_size_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_size_units_inferred",
-      "description": "Specifies if the testis size units were inferred. ",
+      "name": "testis_length_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the gonad spheroid.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_size_units_inferred",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/FOVT_0001057"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
-      "range": "boolean",
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
-      "name": "testicle_width",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_width",
+      "name": "testis_length_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001057",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The length of the long axis of one male gonad spheroid.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001057",
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/FOVT_0001059",
+        "http://purl.obolibrary.org/obo/FOVT_0001058",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_length_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the gonad spheroid.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/FOVT_0001057"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_width_1",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_1",
       "annotations": [
         {
           "tag": "pun_as",
@@ -1059,17 +1987,169 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The length of the short axis of testis spheroid (perpendicular to long axis at midpoint).",
+      "description": "The width of the short axis of one male gonad spheroid.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/FOVT_0001368"
+        "http://purl.obolibrary.org/obo/FOVT_0001368",
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/FOVT_1000006",
+        "http://purl.obolibrary.org/obo/FOVT_1000007"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testicle_width",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_1",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
       ],
       "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_width_1_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the gonad spheroid.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/FOVT_0001368"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_width_2",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_2",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:0001368",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The width of the short axis of one male gonad spheroid.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/FOVT_0001368",
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/FOVT_1000006",
+        "http://purl.obolibrary.org/obo/FOVT_1000007"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_2",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_width_2_side",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The side of location of the gonad spheroid.",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/UBERON_0000473",
+        "http://purl.obolibrary.org/obo/OBA_VT0001146",
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/FOVT_0001368"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "testis_position",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_position",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:1000107",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Degree of descent of the male gonad(s).",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_1000107",
+        "http://purl.obolibrary.org/obo/UBERON_0000473"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#testis_position",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "thumb_length",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#thumb_length",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0003003",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The length of first digit of forelimb (pollex). ",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_VT0003003",
+        "http://purl.obolibrary.org/obo/UBERON_0001463",
+        "http://purl.obolibrary.org/obo/FOVT_1000022",
+        "http://purl.obolibrary.org/obo/FOVT_1000023"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#thumb_length",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "thumb_length_includes",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes",
+      "description": "The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw).",
+      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
+      "related_mappings": [
+        "http://purl.obolibrary.org/obo/OBA_VT0003003",
+        "http://purl.obolibrary.org/obo/UBERON_0001463",
+        "http://purl.obolibrary.org/obo/FOVT_1000022",
+        "http://purl.obolibrary.org/obo/FOVT_1000023"
+      ],
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes",
+      "owner": "TraitValue",
+      "domain_of": [
+        "TraitValue"
+      ],
+      "range": "thumb_enum",
       "@type": "SlotDefinition"
     },
     {
@@ -1082,10 +2162,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Total length of the specimen. Fish:Total length (TL) is the length of a fish measured from the tip of the snout to tip of the longest lobe of caudal fin. Measurement done with caudal fin lobes compressed and measured at midline.",
+      "description": "The anterior-posterior length of the body from the tip of the snout to the end of the tail vertebrae.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_VT0001256"
+        "http://purl.obolibrary.org/obo/OBA_VT0001256",
+        "http://purl.obolibrary.org/obo/FOVT_1000010",
+        "http://purl.obolibrary.org/obo/FOVT_1000008",
+        "http://purl.obolibrary.org/obo/FOVT_1000009"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length",
       "owner": "TraitValue",
@@ -1096,58 +2179,21 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "total_length_ambiguous",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_ambiguous",
-      "description": "Specifies if the total length recorded is ambiguous.",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_ambiguous",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "total_length_estimated",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_estimated",
-      "description": "Specifies if the total length was estimated.",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_estimated",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "total_length_units_inferred",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_units_inferred",
-      "description": "Specifies if the total length units were inferred. ",
-      "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#total_length_units_inferred",
-      "owner": "TraitValue",
-      "domain_of": [
-        "TraitValue"
-      ],
-      "range": "boolean",
-      "@type": "SlotDefinition"
-    },
-    {
       "name": "tragus_length",
       "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#tragus_length",
       "annotations": [
         {
           "tag": "pun_as",
-          "value": "rdf:type owl:Class; rdfs:subClassOf UBERON:0010887",
+          "value": "rdf:type owl:Class; rdfs:subClassOf FOVT:1000001",
           "@type": "Annotation"
         }
       ],
-      "description": "The length of the specimen's tragus.",
+      "description": "The length of a pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/UBERON_0010887"
+        "http://purl.obolibrary.org/obo/UBERON_0010887",
+        "http://purl.obolibrary.org/obo/FOVT_1000001",
+        "http://purl.obolibrary.org/obo/OBA_0003232"
       ],
       "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#tragus_length",
       "owner": "TraitValue",
@@ -1158,14 +2204,25 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "vagina",
-      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#vagina",
-      "description": "The degree of perforation of the female vagina.",
+      "name": "vagina_state",
+      "definition_uri": "http://purl.obolibrary.org/obo/FOVT/data#vagina_state",
+      "annotations": [
+        {
+          "tag": "pun_as",
+          "value": "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001139",
+          "@type": "Annotation"
+        }
+      ],
+      "description": "The state or condition of the vagina.",
       "from_schema": "https://w3id.org/FOVT/linkml/traitvalue",
       "related_mappings": [
-        "http://purl.obolibrary.org/obo/OBA_VT0001139"
+        "http://purl.obolibrary.org/obo/OBA_VT0001139",
+        "http://purl.obolibrary.org/obo/FOVT_1000012",
+        "http://purl.obolibrary.org/obo/UBERON_0000474",
+        "http://purl.obolibrary.org/obo/UBERON_0000996",
+        "http://purl.obolibrary.org/obo/OBA_VT0003531"
       ],
-      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#vagina",
+      "slot_uri": "http://purl.obolibrary.org/obo/FOVT/data#vagina_state",
       "owner": "TraitValue",
       "domain_of": [
         "TraitValue"
@@ -1198,51 +2255,113 @@
         "dynamicProperties",
         "occurrenceRemarks",
         "fieldNotes",
+        "age",
+        "age_class",
         "body_mass",
-        "body_mass_ambiguous",
-        "body_mass_units_inferred",
-        "ear_from_notch",
+        "calcar_length",
+        "colors",
         "ear_length",
-        "ear_length_units_inferred",
+        "ear_length_measured_from",
         "embryo_count",
+        "embryo_count_1",
+        "embryo_count_1_side",
+        "embryo_count_2",
+        "embryo_count_2_side",
+        "embryo_count_females",
+        "embryo_count_males",
         "embryo_length",
-        "embryo_size_units_inferred",
+        "embryo_length_measured_from",
         "forearm_length",
         "hind_foot_length",
-        "hind_foot_length_units_inferred",
-        "hind_foot_with_claw",
+        "hind_foot_length_includes",
         "lactation",
+        "lactation_description",
         "life_stage",
-        "nipple",
+        "molt_condition",
+        "nipple_description",
         "nipple_count",
+        "nipple_size",
+        "numeric_age",
+        "ovary_description",
+        "ovary_length_1",
+        "ovary_length_1_side",
+        "ovary_length_2",
+        "ovary_length_2_side",
+        "ovary_width_1",
+        "ovary_width_1_side",
+        "ovary_width_2",
+        "ovary_width_2_side",
+        "parity",
+        "placental_scar_count",
+        "placental_scar_count_1",
+        "placental_scar_count_1_side",
+        "placental_scar_count_2",
+        "placental_scar_count_2_side",
+        "placental_scars_present",
         "pregnancy",
+        "reproductive_data",
         "sex",
         "tail_length",
-        "tail_length_estimated",
-        "tail_length_units_inferred",
-        "testicle_description",
-        "testicle_length",
-        "testicle_size_units_inferred",
-        "testicle_width",
+        "testis_description",
+        "testis_length_1",
+        "testis_length_1_side",
+        "testis_length_2",
+        "testis_length_2_side",
+        "testis_width_1",
+        "testis_width_1_side",
+        "testis_width_2",
+        "testis_width_2_side",
+        "testis_position",
+        "thumb_length",
+        "thumb_length_includes",
         "total_length",
-        "total_length_ambiguous",
-        "total_length_estimated",
-        "total_length_units_inferred",
         "tragus_length",
-        "vagina"
+        "vagina_state"
       ],
       "slot_usage": {},
       "class_uri": "http://purl.obolibrary.org/obo/FOVT/data#TraitValue",
       "@type": "ClassDefinition"
     }
   ],
-  "metamodel_version": "1.7.0",
+  "metamodel_version": "1.12.0",
   "source_file": "trait-value.yml",
-  "source_file_date": "2025-08-13T17:50:42",
-  "source_file_size": 9604,
-  "generation_date": "2025-08-13T17:50:47",
+  "source_file_date": "2026-12-08T11:44:49",
+  "source_file_size": 38788,
   "@type": "SchemaDefinition",
   "@context": [
+    "https://w3id.org/linkml/meta.context.jsonld",
+    {
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "FOVT": {
+        "@id": "http://purl.obolibrary.org/obo/FOVT_",
+        "@prefix": true
+      },
+      "GO": {
+        "@id": "http://purl.obolibrary.org/obo/GO_",
+        "@prefix": true
+      },
+      "OBA": {
+        "@id": "http://purl.obolibrary.org/obo/OBA_",
+        "@prefix": true
+      },
+      "OBI": {
+        "@id": "http://purl.obolibrary.org/obo/OBI_",
+        "@prefix": true
+      },
+      "PATO": {
+        "@id": "http://purl.obolibrary.org/obo/PATO_",
+        "@prefix": true
+      },
+      "UBERON": {
+        "@id": "http://purl.obolibrary.org/obo/UBERON_",
+        "@prefix": true
+      },
+      "dcterms": "http://purl.org/dc/terms/",
+      "dwc": "http://rs.tdwg.org/dwc/terms/",
+      "linkml": "https://w3id.org/linkml/",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "traitvalue": "http://purl.obolibrary.org/obo/FOVT/data#"
+    },
     "https://w3id.org/linkml/types.context.jsonld",
     {
       "@base": "http://purl.obolibrary.org/obo/FOVT/data#"

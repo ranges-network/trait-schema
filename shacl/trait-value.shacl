@@ -1,301 +1,489 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix traitvalue: <http://purl.obolibrary.org/obo/FOVT/data#> .
+@prefix UBERON: <http://purl.obolibrary.org/obo/UBERON_> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 traitvalue:TraitValue a sh:NodeShape ;
-    sh:closed true ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the total length was estimated." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 46 ;
-            sh:path traitvalue:total_length_estimated ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the testis size units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 42 ;
-            sh:path traitvalue:testicle_size_units_inferred ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path traitvalue:catalogNumber ],
-        [ sh:datatype xsd:float ;
-            sh:description "The longitude where the specimen with the trait was found." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 14 ;
-            sh:path traitvalue:decimalLongitude ],
-        [ sh:datatype xsd:float ;
-            sh:description "The mass of specimen having the trait." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 18 ;
-            sh:path traitvalue:body_mass ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the tail length units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 39 ;
-            sh:path traitvalue:tail_length_units_inferred ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path traitvalue:scientificName ],
-        [ sh:datatype xsd:string ;
-            sh:description "The age class or life stage of the dwc:Organism(s) at the time the dwc:Occurrence was recorded." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 32 ;
-            sh:path traitvalue:life_stage ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The number of nipples the specimen has." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 34 ;
-            sh:path traitvalue:nipple_count ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path traitvalue:family ],
-        [ sh:datatype xsd:string ;
-            sh:description "The biological sex of the specimen." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 36 ;
-            sh:path traitvalue:sex ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the body mass units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 20 ;
-            sh:path traitvalue:body_mass_units_inferred ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path traitvalue:genus ],
-        [ sh:datatype xsd:string ;
-            sh:description "The morphology of a testis." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 40 ;
-            sh:path traitvalue:testicle_description ],
-        [ sh:datatype xsd:float ;
-            sh:description "The latitude where the specimen with the trait was found." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 13 ;
-            sh:path traitvalue:decimalLatitude ],
-        [ sh:datatype xsd:float ;
-            sh:description "Length of the ear from the notch to the tip." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 21 ;
-            sh:path traitvalue:ear_from_notch ],
-        [ sh:datatype xsd:string ;
-            sh:description "The country where the specimen with the trait was found." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 11 ;
-            sh:path traitvalue:countryCode ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The month that the trait was recorded." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path traitvalue:month ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The number of embryos observed in uterus." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 24 ;
-            sh:path traitvalue:embryo_count ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path traitvalue:institutionCode ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the total length recorded is ambiguous." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 45 ;
-            sh:path traitvalue:total_length_ambiguous ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the recorded body mass is ambiguous." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 19 ;
-            sh:path traitvalue:body_mass_ambiguous ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of an embryo." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 25 ;
-            sh:path traitvalue:embryo_length ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of an external ear." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 22 ;
-            sh:path traitvalue:ear_length ],
-        [ sh:datatype xsd:float ;
-            sh:description "The lengh of a hindfoot." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 28 ;
-            sh:path traitvalue:hind_foot_length ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of the short axis of testis spheroid (perpendicular to long axis at midpoint)." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 43 ;
-            sh:path traitvalue:testicle_width ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of the long axis of testis spheroid." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 41 ;
-            sh:path traitvalue:testicle_length ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 17 ;
-            sh:path traitvalue:fieldNotes ],
-        [ sh:datatype xsd:string ;
-            sh:description "Secretion or expression of milk from the mammary glands." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 31 ;
-            sh:path traitvalue:lactation ],
-        [ sh:datatype xsd:string ;
-            sh:description "The morphology of the specimen's nipple(s)." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 33 ;
-            sh:path traitvalue:nipple ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path traitvalue:order ],
-        [ sh:datatype xsd:string ;
-            sh:description "The specimen's uterus contains a developing embryo, fetus, or unborn offspring." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 35 ;
-            sh:path traitvalue:pregnancy ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The year that the trait was recorded." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 10 ;
-            sh:path traitvalue:year ],
-        [ sh:datatype xsd:string ;
-            sh:description "Identifies the record that contains the trait data values." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path traitvalue:occurrenceID ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 15 ;
-            sh:path traitvalue:dynamicProperties ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of a forearm." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 27 ;
-            sh:path traitvalue:forearm_length ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 16 ;
-            sh:path traitvalue:occurrenceRemarks ],
-        [ sh:datatype xsd:float ;
-            sh:description "Total length of the specimen. Fish:Total length (TL) is the length of a fish measured from the tip of the snout to tip of the longest lobe of caudal fin. Measurement done with caudal fin lobes compressed and measured at midline." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 44 ;
-            sh:path traitvalue:total_length ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the hind foot length units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 29 ;
-            sh:path traitvalue:hind_foot_length_units_inferred ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the ear length units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 23 ;
-            sh:path traitvalue:ear_length_units_inferred ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the embryo size units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 26 ;
-            sh:path traitvalue:embryo_size_units_inferred ],
-        [ sh:datatype xsd:string ;
-            sh:description "The degree of perforation of the female vagina." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 49 ;
-            sh:path traitvalue:vagina ],
-        [ sh:datatype xsd:float ;
-            sh:description "A length measurement of a hindfoot that includes the nail." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 30 ;
-            sh:path traitvalue:hind_foot_with_claw ],
-        [ sh:datatype xsd:string ;
-            sh:description "The state where the specimen with the trait was found." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 12 ;
-            sh:path traitvalue:stateProvince ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the total length units were inferred. " ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 47 ;
-            sh:path traitvalue:total_length_units_inferred ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Specifies if the tail length was estimated." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 38 ;
-            sh:path traitvalue:tail_length_estimated ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The day of the month that the trait was recorded." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 8 ;
-            sh:path traitvalue:day ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of the specimen's tragus." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 48 ;
-            sh:path traitvalue:tragus_length ],
-        [ sh:datatype xsd:float ;
-            sh:description "The length of the specimen's tail." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 37 ;
-            sh:path traitvalue:tail_length ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path traitvalue:specificEpithet ] ;
-    sh:targetClass traitvalue:TraitValue .
-
+	sh:closed true ;
+	sh:ignoredProperties _:c14n27 ;
+	sh:property _:c14n0 , _:c14n1 , _:c14n10 , _:c14n11 , _:c14n12 , _:c14n13 , _:c14n14 , _:c14n15 , _:c14n16 , _:c14n17 , _:c14n18 , _:c14n19 , _:c14n2 , _:c14n20 , _:c14n21 , _:c14n22 , _:c14n23 , _:c14n24 , _:c14n25 , _:c14n26 , _:c14n28 , _:c14n29 , _:c14n3 , _:c14n31 , _:c14n32 , _:c14n33 , _:c14n34 , _:c14n35 , _:c14n36 , _:c14n37 , _:c14n38 , _:c14n39 , _:c14n4 , _:c14n40 , _:c14n41 , _:c14n42 , _:c14n43 , _:c14n44 , _:c14n45 , _:c14n46 , _:c14n47 , _:c14n48 , _:c14n49 , _:c14n5 , _:c14n50 , _:c14n51 , _:c14n52 , _:c14n53 , _:c14n54 , _:c14n55 , _:c14n56 , _:c14n57 , _:c14n58 , _:c14n59 , _:c14n6 , _:c14n60 , _:c14n61 , _:c14n62 , _:c14n63 , _:c14n64 , _:c14n65 , _:c14n66 , _:c14n67 , _:c14n68 , _:c14n7 , _:c14n70 , _:c14n71 , _:c14n72 , _:c14n73 , _:c14n74 , _:c14n75 , _:c14n76 , _:c14n77 , _:c14n78 , _:c14n79 , _:c14n8 , _:c14n80 , _:c14n82 , _:c14n83 , _:c14n9 ;
+	sh:targetClass traitvalue:TraitValue .
+_:c14n0 sh:datatype xsd:float ;
+	sh:description "The length of an ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 46 ;
+	sh:path traitvalue:ovary_length_1 .
+_:c14n1 sh:datatype xsd:string ;
+	sh:description "Secreting or expressing milk from the mammary gland(s)." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 37 ;
+	sh:path traitvalue:lactation .
+_:c14n10 sh:datatype xsd:float ;
+	sh:description "The length of hindfoot." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 35 ;
+	sh:path traitvalue:hind_foot_length .
+_:c14n11 sh:datatype xsd:integer ;
+	sh:description "The number of times that a viviparous organism has given birth." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 54 ;
+	sh:path traitvalue:parity .
+_:c14n12 sh:datatype xsd:float ;
+	sh:description "The width of an ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 52 ;
+	sh:path traitvalue:ovary_width_2 .
+_:c14n13 sh:description "The part(s) included in the hind_foot_length measurement (typically from the back of the ankle to either the base or tip of the longest claw). " ;
+	sh:in _:c14n85 ;
+	sh:maxCount 1 ;
+	sh:order 36 ;
+	sh:path traitvalue:hind_foot_length_includes .
+_:c14n14 sh:datatype xsd:float ;
+	sh:description "The length of the embryo." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 32 ;
+	sh:path traitvalue:embryo_length .
+_:c14n15 sh:datatype xsd:string ;
+	sh:description "The state where the specimen with the trait was found." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 12 ;
+	sh:path traitvalue:stateProvince .
+_:c14n16 sh:datatype xsd:string ;
+	sh:description "The state or condition of the nipple(s).  " ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 41 ;
+	sh:path traitvalue:nipple_description .
+_:c14n17 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path traitvalue:institutionCode .
+_:c14n18 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 16 ;
+	sh:path traitvalue:occurrenceRemarks .
+_:c14n19 sh:datatype xsd:integer ;
+	sh:description "Number of placental scars observed in one horn of theuterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 58 ;
+	sh:path traitvalue:placental_scar_count_2 .
+_:c14n2 sh:datatype xsd:string ;
+	sh:description "The state or condition of the testes." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 65 ;
+	sh:path traitvalue:testis_description .
+_:c14n20 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 17 ;
+	sh:path traitvalue:fieldNotes .
+_:c14n21 sh:datatype xsd:string ;
+	sh:description "A description of colors." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 22 ;
+	sh:path traitvalue:colors .
+_:c14n22 sh:datatype xsd:boolean ;
+	sh:description "A description of the presence of sites of former embryo implantation in the uterus, appearing as pigmented areas." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 60 ;
+	sh:path traitvalue:placental_scars_present .
+_:c14n23 sh:datatype xsd:string ;
+	sh:description "The side of location of the gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 71 ;
+	sh:path traitvalue:testis_width_1_side .
+_:c14n24 sh:datatype xsd:string ;
+	sh:description "The side of location of the ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 51 ;
+	sh:path traitvalue:ovary_width_1_side .
+_:c14n25 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path traitvalue:genus .
+_:c14n26 sh:datatype xsd:float ;
+	sh:description "The length of an ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 48 ;
+	sh:path traitvalue:ovary_length_2 .
+_:c14n27 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n28 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path traitvalue:scientificName .
+_:c14n29 sh:datatype xsd:float ;
+	sh:description "The length of the long axis of one male gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 66 ;
+	sh:path traitvalue:testis_length_1 .
+_:c14n3 sh:datatype xsd:string ;
+	sh:description "The side of location of the ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 47 ;
+	sh:path traitvalue:ovary_length_1_side .
+_:c14n30 rdf:first UBERON:0003128 ;
+	rdf:rest _:c14n81 .
+_:c14n31 sh:datatype xsd:integer ;
+	sh:description "Number of placental scars observed in uterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 55 ;
+	sh:path traitvalue:placental_scar_count .
+_:c14n32 sh:datatype xsd:float ;
+	sh:description "The length of the external ear." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 23 ;
+	sh:path traitvalue:ear_length .
+_:c14n33 sh:datatype xsd:integer ;
+	sh:description "The number of embryos observed in one horn of uterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 28 ;
+	sh:path traitvalue:embryo_count_2 .
+_:c14n34 sh:datatype xsd:string ;
+	sh:description "The age class, reproductive stage, life stage of the biological individual (e.g., juvenile, adult, eft, nymph, etc.).         " ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 19 ;
+	sh:path traitvalue:age_class .
+_:c14n35 sh:datatype xsd:integer ;
+	sh:description "The number of embryos observed in one horn of uterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 26 ;
+	sh:path traitvalue:embryo_count_1 .
+_:c14n36 sh:datatype xsd:string ;
+	sh:description "The side of location of the gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 73 ;
+	sh:path traitvalue:testis_width_2_side .
+_:c14n37 sh:datatype xsd:string ;
+	sh:description "A description of the secretion or expression of milk from the mammary glands." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 38 ;
+	sh:path traitvalue:lactation_description .
+_:c14n38 sh:description "Positions of embryos from which the length was measured (crown of head to rump)." ;
+	sh:in _:c14n69 ;
+	sh:maxCount 1 ;
+	sh:order 33 ;
+	sh:path traitvalue:embryo_length_measured_from .
+_:c14n39 sh:datatype xsd:float ;
+	sh:description "The mass of the body." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 20 ;
+	sh:path traitvalue:body_mass .
+_:c14n4 sh:datatype xsd:string ;
+	sh:description "The state or condition of the vagina." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 79 ;
+	sh:path traitvalue:vagina_state .
+_:c14n40 sh:datatype xsd:float ;
+	sh:description "The longitude where the specimen with the trait was found." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 14 ;
+	sh:path traitvalue:decimalLongitude .
+_:c14n41 sh:datatype xsd:integer ;
+	sh:description "The number of embryos that are female. " ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 30 ;
+	sh:path traitvalue:embryo_count_females .
+_:c14n42 sh:datatype xsd:string ;
+	sh:description "A general description of reproductive data." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 62 ;
+	sh:path traitvalue:reproductive_data .
+_:c14n43 sh:description "The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw)." ;
+	sh:in _:c14n84 ;
+	sh:maxCount 1 ;
+	sh:order 76 ;
+	sh:path traitvalue:thumb_length_includes .
+_:c14n44 sh:datatype xsd:string ;
+	sh:description "The state or condition of the ovary(ies)." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 45 ;
+	sh:path traitvalue:ovary_description .
+_:c14n45 sh:datatype xsd:string ;
+	sh:description "The side of location of the ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 53 ;
+	sh:path traitvalue:ovary_width_2_side .
+_:c14n46 sh:datatype xsd:float ;
+	sh:description "The width of an ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 50 ;
+	sh:path traitvalue:ovary_width_1 .
+_:c14n47 sh:datatype xsd:string ;
+	sh:description "The side of the placenta on which placental scars are observed." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 57 ;
+	sh:path traitvalue:placental_scar_count_1_side .
+_:c14n48 sh:datatype xsd:integer ;
+	sh:description "Number of placental scars observed in one horn of the uterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 56 ;
+	sh:path traitvalue:placental_scar_count_1 .
+_:c14n49 sh:datatype xsd:string ;
+	sh:description "Degree of descent of the male gonad(s)." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 74 ;
+	sh:path traitvalue:testis_position .
+_:c14n5 sh:datatype xsd:string ;
+	sh:description "The side of location of the gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 67 ;
+	sh:path traitvalue:testis_length_1_side .
+_:c14n50 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path traitvalue:family .
+_:c14n51 sh:datatype xsd:float ;
+	sh:description "Length of a spur of cartilage arising from inner side of ankle and running along part of outer interfemoral membrane in bats." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 21 ;
+	sh:path traitvalue:calcar_length .
+_:c14n52 sh:datatype xsd:string ;
+	sh:description "The side of location of the ovary." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 49 ;
+	sh:path traitvalue:ovary_length_2_side .
+_:c14n53 sh:datatype xsd:float ;
+	sh:description "The length of first digit of forelimb (pollex). " ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 75 ;
+	sh:path traitvalue:thumb_length .
+_:c14n54 sh:datatype xsd:integer ;
+	sh:description "The day of the month that the trait was recorded." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 8 ;
+	sh:path traitvalue:day .
+_:c14n55 sh:datatype xsd:float ;
+	sh:description "The anterior-posterior length of the body from the tip of the snout to the end of the tail vertebrae." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 77 ;
+	sh:path traitvalue:total_length .
+_:c14n56 sh:datatype xsd:float ;
+	sh:description "The length of the long axis of one male gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 68 ;
+	sh:path traitvalue:testis_length_2 .
+_:c14n57 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 15 ;
+	sh:path traitvalue:dynamicProperties .
+_:c14n58 sh:datatype xsd:float ;
+	sh:description "The width of the short axis of one male gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 70 ;
+	sh:path traitvalue:testis_width_1 .
+_:c14n59 sh:description "The position of the external ear from which the length was measured (typically from either the crown of head or the notch of ear to the tip of ear)." ;
+	sh:in _:c14n30 ;
+	sh:maxCount 1 ;
+	sh:order 24 ;
+	sh:path traitvalue:ear_length_measured_from .
+_:c14n6 sh:datatype xsd:integer ;
+	sh:description "The number of embryos that are male." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 31 ;
+	sh:path traitvalue:embryo_count_males .
+_:c14n60 sh:datatype xsd:float ;
+	sh:description "The width of the short axis of one male gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 72 ;
+	sh:path traitvalue:testis_width_2 .
+_:c14n61 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path traitvalue:specificEpithet .
+_:c14n62 sh:datatype xsd:string ;
+	sh:description "A general description of the age." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 18 ;
+	sh:path traitvalue:age .
+_:c14n63 sh:datatype xsd:string ;
+	sh:description "The country where the specimen with the trait was found." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 11 ;
+	sh:path traitvalue:countryCode .
+_:c14n64 sh:datatype xsd:integer ;
+	sh:description "The month that the trait was recorded." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 9 ;
+	sh:path traitvalue:month .
+_:c14n65 sh:datatype xsd:string ;
+	sh:description "A description of molt stage or condition." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 40 ;
+	sh:path traitvalue:molt_condition .
+_:c14n66 sh:datatype xsd:string ;
+	sh:description "The developmental stage of the life cycle of the organism represented." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 39 ;
+	sh:path traitvalue:life_stage .
+_:c14n67 sh:datatype xsd:string ;
+	sh:description "The side of the uterus where embryo(s) were observed." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 27 ;
+	sh:path traitvalue:embryo_count_1_side .
+_:c14n68 sh:datatype xsd:string ;
+	sh:description "The degree of lactational enlargement of the female nipple(s)." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 43 ;
+	sh:path traitvalue:nipple_size .
+_:c14n69 rdf:first UBERON:1000019 ;
+	rdf:rest rdf:nil .
+_:c14n7 sh:datatype xsd:string ;
+	sh:description "The age of specimen given as a numeric value plus units." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 44 ;
+	sh:path traitvalue:numeric_age .
+_:c14n70 sh:datatype xsd:integer ;
+	sh:description "The number of embryos observed in uterus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 25 ;
+	sh:path traitvalue:embryo_count .
+_:c14n71 sh:datatype xsd:string ;
+	sh:description "Identifies the record that contains the trait data values." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path traitvalue:occurrenceID .
+_:c14n72 sh:datatype xsd:string ;
+	sh:description "The side of the placenta on which placental scars are observed." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 59 ;
+	sh:path traitvalue:placental_scar_count_2_side .
+_:c14n73 sh:datatype xsd:float ;
+	sh:description "The latitude where the specimen with the trait was found." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 13 ;
+	sh:path traitvalue:decimalLatitude .
+_:c14n74 sh:datatype xsd:string ;
+	sh:description "Contains a developing embryo, fetus, or unborn offspring." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 61 ;
+	sh:path traitvalue:pregnancy .
+_:c14n75 sh:datatype xsd:float ;
+	sh:description "The length of forelimb from the elbow and the wrist." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 34 ;
+	sh:path traitvalue:forearm_length .
+_:c14n76 sh:datatype xsd:float ;
+	sh:description "The length of tail vertebrae." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 64 ;
+	sh:path traitvalue:tail_length .
+_:c14n77 sh:datatype xsd:string ;
+	sh:description "The sex of the organism." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 63 ;
+	sh:path traitvalue:sex .
+_:c14n78 sh:datatype xsd:float ;
+	sh:description "The length of a pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 78 ;
+	sh:path traitvalue:tragus_length .
+_:c14n79 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path traitvalue:order .
+_:c14n8 sh:datatype xsd:string ;
+	sh:description "The side of the uterus where embryo(s) were observed." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 29 ;
+	sh:path traitvalue:embryo_count_2_side .
+_:c14n80 sh:datatype xsd:integer ;
+	sh:description "The number of nipples observed." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 42 ;
+	sh:path traitvalue:nipple_count .
+_:c14n81 rdf:first UBERON:0036212 ;
+	rdf:rest rdf:nil .
+_:c14n82 sh:datatype xsd:string ;
+	sh:description "The side of location of the gonad spheroid." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 69 ;
+	sh:path traitvalue:testis_length_2_side .
+_:c14n83 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path traitvalue:catalogNumber .
+_:c14n84 rdf:first UBERON:0001705 ;
+	rdf:rest rdf:nil .
+_:c14n85 rdf:first UBERON:0001705 ;
+	rdf:rest rdf:nil .
+_:c14n9 sh:datatype xsd:integer ;
+	sh:description "The year that the trait was recorded." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 10 ;
+	sh:path traitvalue:year .
 

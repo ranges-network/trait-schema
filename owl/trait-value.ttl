@@ -1,0 +1,1292 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix traitvalue: <http://purl.obolibrary.org/obo/FOVT/data#> .
+@prefix UBERON: <http://purl.obolibrary.org/obo/UBERON_> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix FOVT: <http://purl.obolibrary.org/obo/FOVT_> .
+@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix OBA: <http://purl.obolibrary.org/obo/OBA_> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
+@prefix GO: <http://purl.obolibrary.org/obo/GO_> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+traitvalue:EarEnum a owl:Class ;
+	rdfs:label "ear_enum" ;
+	owl:unionOf _:c14n141 ;
+	skos:definition "An enumeration for body-parts ear lengths are measured from." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	linkml:permissible_values UBERON:0003128 , UBERON:0036212 .
+traitvalue:EmbryoEnum a owl:Class ;
+	rdfs:label "embryo_enum" ;
+	skos:definition "An enumeration for body-parts embryo lengths are measured from." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	linkml:permissible_values UBERON:1000019 .
+traitvalue:HindFootEnum a owl:Class ;
+	rdfs:label "hind_foot_enum" ;
+	skos:definition "An enumeration for body-parts hind foot lengths are measured from." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	linkml:permissible_values UBERON:0001705 .
+traitvalue:ThumbEnum a owl:Class ;
+	rdfs:label "thumb_enum" ;
+	skos:definition "An enumeration for body-parts thumb lengths are measured from." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	linkml:permissible_values UBERON:0001705 .
+traitvalue:TraitValue a owl:Class ;
+	rdfs:label "TraitValue" ;
+	rdfs:subClassOf _:c14n0 , _:c14n1 , _:c14n10 , _:c14n100 , _:c14n101 , _:c14n102 , _:c14n103 , _:c14n104 , _:c14n105 , _:c14n106 , _:c14n107 , _:c14n108 , _:c14n109 , _:c14n11 , _:c14n110 , _:c14n111 , _:c14n112 , _:c14n113 , _:c14n114 , _:c14n115 , _:c14n116 , _:c14n117 , _:c14n118 , _:c14n119 , _:c14n12 , _:c14n120 , _:c14n121 , _:c14n122 , _:c14n123 , _:c14n124 , _:c14n125 , _:c14n126 , _:c14n127 , _:c14n128 , _:c14n129 , _:c14n13 , _:c14n130 , _:c14n131 , _:c14n132 , _:c14n133 , _:c14n134 , _:c14n135 , _:c14n136 , _:c14n137 , _:c14n138 , _:c14n139 , _:c14n14 , _:c14n140 , _:c14n142 , _:c14n143 , _:c14n144 , _:c14n145 , _:c14n146 , _:c14n147 , _:c14n148 , _:c14n149 , _:c14n15 , _:c14n150 , _:c14n151 , _:c14n152 , _:c14n153 , _:c14n154 , _:c14n155 , _:c14n156 , _:c14n157 , _:c14n158 , _:c14n159 , _:c14n16 , _:c14n160 , _:c14n161 , _:c14n162 , _:c14n163 , _:c14n164 , _:c14n165 , _:c14n166 , _:c14n167 , _:c14n168 , _:c14n169 , _:c14n17 , _:c14n170 , _:c14n171 , _:c14n172 , _:c14n173 , _:c14n174 , _:c14n175 , _:c14n176 , _:c14n177 , _:c14n178 , _:c14n179 , _:c14n18 , _:c14n180 , _:c14n181 , _:c14n182 , _:c14n183 , _:c14n184 , _:c14n185 , _:c14n186 , _:c14n187 , _:c14n188 , _:c14n189 , _:c14n19 , _:c14n190 , _:c14n191 , _:c14n192 , _:c14n193 , _:c14n194 , _:c14n195 , _:c14n196 , _:c14n197 , _:c14n198 , _:c14n199 , _:c14n2 , _:c14n20 , _:c14n200 , _:c14n201 , _:c14n202 , _:c14n203 , _:c14n204 , _:c14n205 , _:c14n206 , _:c14n207 , _:c14n208 , _:c14n209 , _:c14n21 , _:c14n210 , _:c14n211 , _:c14n212 , _:c14n213 , _:c14n214 , _:c14n215 , _:c14n216 , _:c14n217 , _:c14n218 , _:c14n219 , _:c14n22 , _:c14n220 , _:c14n221 , _:c14n222 , _:c14n223 , _:c14n224 , _:c14n225 , _:c14n226 , _:c14n227 , _:c14n228 , _:c14n229 , _:c14n23 , _:c14n230 , _:c14n231 , _:c14n232 , _:c14n234 , _:c14n235 , _:c14n236 , _:c14n237 , _:c14n238 , _:c14n239 , _:c14n24 , _:c14n240 , _:c14n241 , _:c14n25 , _:c14n26 , _:c14n27 , _:c14n28 , _:c14n29 , _:c14n3 , _:c14n30 , _:c14n31 , _:c14n32 , _:c14n33 , _:c14n34 , _:c14n35 , _:c14n36 , _:c14n37 , _:c14n38 , _:c14n39 , _:c14n4 , _:c14n40 , _:c14n41 , _:c14n42 , _:c14n43 , _:c14n44 , _:c14n45 , _:c14n46 , _:c14n47 , _:c14n48 , _:c14n49 , _:c14n5 , _:c14n50 , _:c14n51 , _:c14n52 , _:c14n53 , _:c14n54 , _:c14n55 , _:c14n56 , _:c14n57 , _:c14n58 , _:c14n59 , _:c14n6 , _:c14n60 , _:c14n61 , _:c14n62 , _:c14n63 , _:c14n64 , _:c14n65 , _:c14n66 , _:c14n67 , _:c14n68 , _:c14n69 , _:c14n7 , _:c14n70 , _:c14n71 , _:c14n72 , _:c14n73 , _:c14n74 , _:c14n75 , _:c14n76 , _:c14n77 , _:c14n78 , _:c14n79 , _:c14n8 , _:c14n80 , _:c14n81 , _:c14n82 , _:c14n83 , _:c14n84 , _:c14n85 , _:c14n86 , _:c14n87 , _:c14n88 , _:c14n89 , _:c14n9 , _:c14n90 , _:c14n91 , _:c14n92 , _:c14n93 , _:c14n94 , _:c14n95 , _:c14n96 , _:c14n97 , _:c14n98 , _:c14n99 ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:age traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf PATO:0000011" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "age" ;
+	rdfs:range xsd:string ;
+	skos:definition "A general description of the age." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch PATO:0000011 , PATO:0001486 .
+traitvalue:age_class traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000105" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "age_class" ;
+	rdfs:range xsd:string ;
+	skos:definition "The age class, reproductive stage, life stage of the biological individual (e.g., juvenile, adult, eft, nymph, etc.).         " ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000105 .
+traitvalue:body_mass traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001259" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "body_mass" ;
+	rdfs:range xsd:float ;
+	skos:definition "The mass of the body." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:VT0001259 .
+traitvalue:calcar_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000000" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "calcar_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "Length of a spur of cartilage arising from inner side of ankle and running along part of outer interfemoral membrane in bats." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000000 , UBERON:0010869 .
+traitvalue:catalogNumber a owl:DatatypeProperty ;
+	rdfs:label "catalogNumber" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:colors traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf PATO:0000014" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "colors" ;
+	rdfs:range xsd:string ;
+	skos:definition "A description of colors." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch PATO:0000014 .
+traitvalue:countryCode a owl:DatatypeProperty ;
+	rdfs:label "countryCode" ;
+	rdfs:range xsd:string ;
+	skos:definition "The country where the specimen with the trait was found." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:day a owl:DatatypeProperty ;
+	rdfs:label "day" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The day of the month that the trait was recorded." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:decimalLatitude a owl:DatatypeProperty ;
+	rdfs:label "decimalLatitude" ;
+	rdfs:range xsd:float ;
+	skos:definition "The latitude where the specimen with the trait was found." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:decimalLongitude a owl:DatatypeProperty ;
+	rdfs:label "decimalLongitude" ;
+	rdfs:range xsd:float ;
+	skos:definition "The longitude where the specimen with the trait was found." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:dynamicProperties a owl:DatatypeProperty ;
+	rdfs:label "dynamicProperties" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:ear_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:0003426" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ear_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of the external ear." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0000005 , FOVT:0000011 , OBA:0003426 , UBERON:0001690 .
+traitvalue:ear_length_measured_from a owl:ObjectProperty ;
+	rdfs:label "ear_length_measured_from" ;
+	rdfs:range traitvalue:EarEnum ;
+	skos:definition "The position of the external ear from which the length was measured (typically from either the crown of head or the notch of ear to the tip of ear)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0000005 , FOVT:0000011 , OBA:0003426 , UBERON:0001690 .
+traitvalue:embryo_count traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of embryos observed in uterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0009098 .
+traitvalue:embryo_count_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_1" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of embryos observed in one horn of uterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0009098 .
+traitvalue:embryo_count_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0002247" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of the uterus where embryo(s) were observed." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0002247 , UBERON:0009098 .
+traitvalue:embryo_count_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000002" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_2" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of embryos observed in one horn of uterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0009098 .
+traitvalue:embryo_count_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0002247" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of the uterus where embryo(s) were observed." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0002247 , UBERON:0009098 .
+traitvalue:embryo_count_females traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000016" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_females" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of embryos that are female. " ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000016 , UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0009098 .
+traitvalue:embryo_count_males traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000017" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_count_males" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of embryos that are male." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000017 , UBERON:0000474 , UBERON:0000922 , UBERON:0000990 , UBERON:0000995 , UBERON:0009098 .
+traitvalue:embryo_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000010" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "embryo_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of the embryo." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000008 , FOVT:1000009 , FOVT:1000010 , UBERON:0000922 .
+traitvalue:embryo_length_measured_from a owl:ObjectProperty ;
+	rdfs:label "embryo_length_measured_from" ;
+	rdfs:range traitvalue:EmbryoEnum ;
+	skos:definition "Positions of embryos from which the length was measured (crown of head to rump)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000008 , FOVT:1000009 , FOVT:1000010 , UBERON:0000922 .
+traitvalue:family a owl:DatatypeProperty ;
+	rdfs:label "family" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:fieldNotes a owl:DatatypeProperty ;
+	rdfs:label "fieldNotes" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:forearm_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001379" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "forearm_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of forelimb from the elbow and the wrist." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001379 .
+traitvalue:genus a owl:DatatypeProperty ;
+	rdfs:label "genus" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:hind_foot_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:1000049" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "hind_foot_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of hindfoot." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:1000049 , UBERON:0002387 .
+traitvalue:hind_foot_length_includes a owl:ObjectProperty ;
+	rdfs:label "hind_foot_length_includes" ;
+	rdfs:range traitvalue:HindFootEnum ;
+	skos:definition "The part(s) included in the hind_foot_length measurement (typically from the back of the ankle to either the base or tip of the longest claw). " ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:1000049 , UBERON:0002387 .
+traitvalue:institutionCode a owl:DatatypeProperty ;
+	rdfs:label "institutionCode" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:lactation traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf GO:0007595" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "lactation" ;
+	rdfs:range xsd:string ;
+	skos:definition "Secreting or expressing milk from the mammary gland(s)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch GO:0007595 , UBERON:0001911 .
+traitvalue:lactation_description traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001882" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "lactation_description" ;
+	rdfs:range xsd:string ;
+	skos:definition "A description of the secretion or expression of milk from the mammary glands." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch GO:0007595 , OBA:VT0001882 , UBERON:0001911 .
+traitvalue:life_stage traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000105" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "life_stage" ;
+	rdfs:range xsd:string ;
+	skos:definition "The developmental stage of the life cycle of the organism represented." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch PATO:0000011 , PATO:0001486 , UBERON:0000105 , dwc:lifeStage .
+traitvalue:molt_condition traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0000427" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "molt_condition" ;
+	rdfs:range xsd:string ;
+	skos:definition "A description of molt stage or condition." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch GO:0022404 , GO:0042303 , GO:0044851 , OBA:VT0000427 .
+traitvalue:month a owl:DatatypeProperty ;
+	rdfs:label "month" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The month that the trait was recorded." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:nipple_count traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT1000206" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "nipple_count" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of nipples observed." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:VT1000206 .
+traitvalue:nipple_description traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0006078" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "nipple_description" ;
+	rdfs:range xsd:string ;
+	skos:definition "The state or condition of the nipple(s).  " ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:0002334 , OBA:0002336 , OBA:VT0006078 , OBA:VT0100028 , OBA:VT1000205 , OBA:VT1000206 , UBERON:0001911 .
+traitvalue:nipple_size traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:0002334" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "nipple_size" ;
+	rdfs:range xsd:string ;
+	skos:definition "The degree of lactational enlargement of the female nipple(s)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:0002334 , OBA:VT0006078 , OBA:VT0100028 , OBA:VT1000205 .
+traitvalue:numeric_age traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf PATO:0001486" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "numeric_age" ;
+	rdfs:range xsd:string ;
+	skos:definition "The age of specimen given as a numeric value plus units." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch PATO:0000011 , PATO:0001486 .
+traitvalue:occurrenceID a owl:DatatypeProperty ;
+	rdfs:label "occurrenceID" ;
+	rdfs:range xsd:string ;
+	skos:definition "Identifies the record that contains the trait data values." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:occurrenceRemarks a owl:DatatypeProperty ;
+	rdfs:label "occurrenceRemarks" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:order a owl:DatatypeProperty ;
+	rdfs:label "order" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:ovary_description traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001126" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_description" ;
+	rdfs:range xsd:string ;
+	skos:definition "The state or condition of the ovary(ies)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001062 , FOVT:0001063 , FOVT:0001064 , FOVT:0001371 , OBA:1000545 , OBA:VT0001126 , OBA:VT0001127 , OBA:VT0010375 , OBA:VT1000641 , UBERON:0000474 , UBERON:0000990 , UBERON:0000992 , UBERON:0000995 .
+traitvalue:ovary_length_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001062" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_length_1" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of an ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001062 , FOVT:0001063 , FOVT:0001064 , OBA:1000545 , OBA:VT0001126 , OBA:VT0001127 , UBERON:0000992 .
+traitvalue:ovary_length_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_length_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001062 , FOVT:0001063 , FOVT:0001064 , OBA:VT0001126 , UBERON:0000992 .
+traitvalue:ovary_length_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001062" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_length_2" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of an ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001062 , FOVT:0001063 , FOVT:0001064 , OBA:1000545 , OBA:VT0001126 , OBA:VT0001127 , UBERON:0000992 .
+traitvalue:ovary_length_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_length_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001062 , FOVT:0001063 , FOVT:0001064 , OBA:VT0001126 , UBERON:0000992 .
+traitvalue:ovary_width_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001371" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_width_1" ;
+	rdfs:range xsd:float ;
+	skos:definition "The width of an ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001371 , OBA:1000545 , OBA:VT0001126 , OBA:VT0001127 , UBERON:0000992 .
+traitvalue:ovary_width_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_width_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001371 , OBA:VT0001126 , UBERON:0000992 .
+traitvalue:ovary_width_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001371" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_width_2" ;
+	rdfs:range xsd:float ;
+	skos:definition "The width of an ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001371 , OBA:1000545 , OBA:VT0001126 , OBA:VT0001127 , UBERON:0000992 .
+traitvalue:ovary_width_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000992" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "ovary_width_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the ovary." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001371 , OBA:VT0001126 , UBERON:0000992 .
+traitvalue:parity traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf PATO:0002370" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "parity" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The number of times that a viviparous organism has given birth." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch GO:0007565 , OBI:0002394 , PATO:0002370 .
+traitvalue:placental_scar_count traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scar_count" ;
+	rdfs:range xsd:integer ;
+	skos:definition "Number of placental scars observed in uterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , UBERON:0000995 .
+traitvalue:placental_scar_count_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scar_count_1" ;
+	rdfs:range xsd:integer ;
+	skos:definition "Number of placental scars observed in one horn of the uterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , UBERON:0000995 .
+traitvalue:placental_scar_count_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000024" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scar_count_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of the placenta on which placental scars are observed." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , FOVT:1000024 , UBERON:0000995 .
+traitvalue:placental_scar_count_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000019" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scar_count_2" ;
+	rdfs:range xsd:integer ;
+	skos:definition "Number of placental scars observed in one horn of theuterus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , UBERON:0000995 .
+traitvalue:placental_scar_count_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000024" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scar_count_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of the placenta on which placental scars are observed." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , FOVT:1000024 , UBERON:0000995 .
+traitvalue:placental_scars_present traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001711" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "placental_scars_present" ;
+	rdfs:range xsd:boolean ;
+	skos:definition "A description of the presence of sites of former embryo implantation in the uterus, appearing as pigmented areas." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000018 , FOVT:1000019 , OBA:VT0001711 , UBERON:0000995 .
+traitvalue:pregnancy traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf GO:0007565" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "pregnancy" ;
+	rdfs:range xsd:string ;
+	skos:definition "Contains a developing embryo, fetus, or unborn offspring." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch GO:0007565 , OBI:0002394 , UBERON:0000995 .
+traitvalue:reproductive_data traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000005" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "reproductive_data" ;
+	rdfs:range xsd:string ;
+	skos:definition "A general description of reproductive data." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000005 , UBERON:0000990 .
+traitvalue:scientificName a owl:DatatypeProperty ;
+	rdfs:label "scientificName" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:sex traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf PATO:0000047" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "sex" ;
+	rdfs:range xsd:string ;
+	skos:definition "The sex of the organism." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch PATO:0000047 , UBERON:0000990 .
+traitvalue:specificEpithet a owl:DatatypeProperty ;
+	rdfs:label "specificEpithet" ;
+	rdfs:range xsd:string ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:stateProvince a owl:DatatypeProperty ;
+	rdfs:label "stateProvince" ;
+	rdfs:range xsd:string ;
+	skos:definition "The state where the specimen with the trait was found." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+traitvalue:tail_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0002758" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "tail_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of tail vertebrae." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:VT0002758 , OBA:VT0003456 , UBERON:0002415 .
+traitvalue:testis_description traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001146" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_description" ;
+	rdfs:range xsd:string ;
+	skos:definition "The state or condition of the testes." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001057 , FOVT:0001058 , FOVT:0001059 , FOVT:0001368 , FOVT:1000006 , FOVT:1000007 , OBA:0004147 , OBA:1000107 , OBA:VT0001146 , UBERON:0000079 , UBERON:0000473 .
+traitvalue:testis_length_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001057" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_length_1" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of the long axis of one male gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001057 , FOVT:0001058 , FOVT:0001059 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_length_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_length_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001057 , OBA:1000107 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_length_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001057" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_length_2" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of the long axis of one male gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001057 , FOVT:0001058 , FOVT:0001059 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_length_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_length_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001057 , OBA:1000107 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_position traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:1000107" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_position" ;
+	rdfs:range xsd:string ;
+	skos:definition "Degree of descent of the male gonad(s)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch OBA:1000107 , UBERON:0000473 .
+traitvalue:testis_width_1 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001368" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_width_1" ;
+	rdfs:range xsd:float ;
+	skos:definition "The width of the short axis of one male gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001368 , FOVT:1000006 , FOVT:1000007 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_width_1_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_width_1_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001368 , OBA:1000107 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_width_2 traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:0001368" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_width_2" ;
+	rdfs:range xsd:float ;
+	skos:definition "The width of the short axis of one male gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001368 , FOVT:1000006 , FOVT:1000007 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:testis_width_2_side traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf UBERON:0000473" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "testis_width_2_side" ;
+	rdfs:range xsd:string ;
+	skos:definition "The side of location of the gonad spheroid." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:0001368 , OBA:1000107 , OBA:VT0001146 , UBERON:0000473 .
+traitvalue:thumb_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0003003" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "thumb_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of first digit of forelimb (pollex). " ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000022 , FOVT:1000023 , OBA:VT0003003 , UBERON:0001463 .
+traitvalue:thumb_length_includes a owl:ObjectProperty ;
+	rdfs:label "thumb_length_includes" ;
+	rdfs:range traitvalue:ThumbEnum ;
+	skos:definition "The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw)." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000022 , FOVT:1000023 , OBA:VT0003003 , UBERON:0001463 .
+traitvalue:total_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001256" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "total_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The anterior-posterior length of the body from the tip of the snout to the end of the tail vertebrae." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000008 , FOVT:1000009 , FOVT:1000010 , OBA:VT0001256 .
+traitvalue:tragus_length traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf FOVT:1000001" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "tragus_length" ;
+	rdfs:range xsd:float ;
+	skos:definition "The length of a pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000001 , OBA:0003232 , UBERON:0010887 .
+traitvalue:vagina_state traitvalue:pun_as "rdf:type owl:Class; rdfs:subClassOf OBA:VT0001139" ;
+	a owl:DatatypeProperty ;
+	rdfs:label "vagina_state" ;
+	rdfs:range xsd:string ;
+	skos:definition "The state or condition of the vagina." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
+	skos:relatedMatch FOVT:1000012 , OBA:VT0001139 , OBA:VT0003531 , UBERON:0000474 , UBERON:0000996 .
+traitvalue:year a owl:DatatypeProperty ;
+	rdfs:label "year" ;
+	rdfs:range xsd:integer ;
+	skos:definition "The year that the trait was recorded." ;
+	skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
+UBERON:0001705 a owl:Class ;
+	rdfs:label "claw" ;
+	rdfs:subClassOf traitvalue:HindFootEnum , traitvalue:ThumbEnum ;
+	skos:definition "A horn-like keratin structure covering the dorsal aspect of the terminal phalanges of fingers and toes." .
+UBERON:0003128 a owl:Class ;
+	rdfs:label "crown" ;
+	rdfs:subClassOf traitvalue:EarEnum ;
+	skos:definition "Upper portion of the skull that excludes the mandible (when present in the organism), specifically the point where the cranium meets the ear toward the top of the skull." .
+UBERON:0036212 a owl:Class ;
+	rdfs:label "notch" ;
+	rdfs:subClassOf traitvalue:EarEnum ;
+	skos:definition "A surface structure that is the narrowed downward continuation of the conchal space bounded anteriorly by the borders of the tragus, posteriorly by theantitragus, and along its lower lateral margins and inferior boundary by the connection between the first two." .
+UBERON:1000019 a owl:Class ;
+	rdfs:label "crown" ;
+	rdfs:subClassOf traitvalue:EmbryoEnum ;
+	skos:definition "The top of the head." .
+<https://w3id.org/FOVT/linkml/traitvalue.owl.ttl> a owl:Ontology ;
+	rdfs:label "traitvalue" .
+_:c14n0 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:occurrenceID .
+_:c14n1 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_width_1_side .
+_:c14n10 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:testis_width_1 .
+_:c14n100 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_2_side .
+_:c14n101 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:parity .
+_:c14n102 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scar_count .
+_:c14n103 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:nipple_description .
+_:c14n104 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:catalogNumber .
+_:c14n105 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_position .
+_:c14n106 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_length_2 .
+_:c14n107 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:sex .
+_:c14n108 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_width_1 .
+_:c14n109 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:sex .
+_:c14n11 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:parity .
+_:c14n110 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scar_count_1 .
+_:c14n111 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_description .
+_:c14n112 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:testis_width_2 .
+_:c14n113 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:year .
+_:c14n114 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:calcar_length .
+_:c14n115 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:embryo_count_males .
+_:c14n116 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:calcar_length .
+_:c14n117 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:specificEpithet .
+_:c14n118 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scar_count_2 .
+_:c14n119 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:ovary_width_2 .
+_:c14n12 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:nipple_size .
+_:c14n120 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_females .
+_:c14n121 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:numeric_age .
+_:c14n122 a owl:Restriction ;
+	owl:allValuesFrom traitvalue:HindFootEnum ;
+	owl:onProperty traitvalue:hind_foot_length_includes .
+_:c14n123 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_length_2 .
+_:c14n124 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:life_stage .
+_:c14n125 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_length .
+_:c14n126 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scars_present .
+_:c14n127 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_width_2 .
+_:c14n128 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_2_side .
+_:c14n129 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:colors .
+_:c14n13 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:total_length .
+_:c14n130 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ear_length .
+_:c14n131 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:nipple_size .
+_:c14n132 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:forearm_length .
+_:c14n133 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:molt_condition .
+_:c14n134 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:lactation_description .
+_:c14n135 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:nipple_count .
+_:c14n136 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:lactation .
+_:c14n137 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:family .
+_:c14n138 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_length_measured_from .
+_:c14n139 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scars_present .
+_:c14n14 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_length_1_side .
+_:c14n140 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:forearm_length .
+_:c14n141 rdf:first UBERON:0003128 ;
+	rdf:rest _:c14n233 .
+_:c14n142 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_description .
+_:c14n143 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:ovary_length_1_side .
+_:c14n144 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:pregnancy .
+_:c14n145 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:forearm_length .
+_:c14n146 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:embryo_count_1 .
+_:c14n147 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_width_1_side .
+_:c14n148 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:embryo_count_2 .
+_:c14n149 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:numeric_age .
+_:c14n15 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_length_2_side .
+_:c14n150 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_length_1 .
+_:c14n151 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_width_2 .
+_:c14n152 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:nipple_count .
+_:c14n153 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:dynamicProperties .
+_:c14n154 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_width_1_side .
+_:c14n155 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:month .
+_:c14n156 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:tragus_length .
+_:c14n157 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:thumb_length_includes .
+_:c14n158 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_1 .
+_:c14n159 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:fieldNotes .
+_:c14n16 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:colors .
+_:c14n160 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_width_1 .
+_:c14n161 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_position .
+_:c14n162 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_length_2 .
+_:c14n163 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_length_2_side .
+_:c14n164 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:lactation_description .
+_:c14n165 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:ovary_width_1_side .
+_:c14n166 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:pregnancy .
+_:c14n167 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:ovary_width_1 .
+_:c14n168 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_length_2 .
+_:c14n169 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:fieldNotes .
+_:c14n17 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:genus .
+_:c14n170 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:genus .
+_:c14n171 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_width_2_side .
+_:c14n172 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:ovary_length_2 .
+_:c14n173 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scar_count_1_side .
+_:c14n174 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_description .
+_:c14n175 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scar_count_2_side .
+_:c14n176 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:life_stage .
+_:c14n177 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:reproductive_data .
+_:c14n178 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_males .
+_:c14n179 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:scientificName .
+_:c14n18 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:placental_scar_count_2 .
+_:c14n180 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:day .
+_:c14n181 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ear_length_measured_from .
+_:c14n182 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:numeric_age .
+_:c14n183 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:stateProvince .
+_:c14n184 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:placental_scar_count_1 .
+_:c14n185 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:stateProvince .
+_:c14n186 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:decimalLatitude .
+_:c14n187 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:sex .
+_:c14n188 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_width_1_side .
+_:c14n189 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:institutionCode .
+_:c14n19 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:nipple_description .
+_:c14n190 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:age .
+_:c14n191 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:tail_length .
+_:c14n192 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:body_mass .
+_:c14n193 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_width_2 .
+_:c14n194 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_length_1 .
+_:c14n195 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:thumb_length .
+_:c14n196 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:tail_length .
+_:c14n197 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:day .
+_:c14n198 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:body_mass .
+_:c14n199 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:order .
+_:c14n2 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:hind_foot_length .
+_:c14n20 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ear_length_measured_from .
+_:c14n200 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_length_2_side .
+_:c14n201 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:occurrenceRemarks .
+_:c14n202 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_length .
+_:c14n203 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:thumb_length_includes .
+_:c14n204 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scar_count_1_side .
+_:c14n205 a owl:Restriction ;
+	owl:allValuesFrom traitvalue:ThumbEnum ;
+	owl:onProperty traitvalue:thumb_length_includes .
+_:c14n206 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_width_2 .
+_:c14n207 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:hind_foot_length_includes .
+_:c14n208 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:tail_length .
+_:c14n209 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:nipple_description .
+_:c14n21 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:embryo_count_1_side .
+_:c14n210 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:dynamicProperties .
+_:c14n211 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scar_count .
+_:c14n212 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:occurrenceID .
+_:c14n213 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:calcar_length .
+_:c14n214 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:stateProvince .
+_:c14n215 a owl:Restriction ;
+	owl:allValuesFrom traitvalue:EarEnum ;
+	owl:onProperty traitvalue:ear_length_measured_from .
+_:c14n216 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:age_class .
+_:c14n217 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_length_1_side .
+_:c14n218 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:institutionCode .
+_:c14n219 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_females .
+_:c14n22 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:month .
+_:c14n220 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:decimalLongitude .
+_:c14n221 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:age .
+_:c14n222 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:specificEpithet .
+_:c14n223 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_width_1_side .
+_:c14n224 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:placental_scar_count_2 .
+_:c14n225 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:pregnancy .
+_:c14n226 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:scientificName .
+_:c14n227 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:embryo_count_2_side .
+_:c14n228 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:embryo_count_females .
+_:c14n229 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_1 .
+_:c14n23 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:decimalLongitude .
+_:c14n230 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:fieldNotes .
+_:c14n231 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:embryo_length .
+_:c14n232 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:embryo_count .
+_:c14n233 rdf:first UBERON:0036212 ;
+	rdf:rest rdf:nil .
+_:c14n234 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:testis_length_1 .
+_:c14n235 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:day .
+_:c14n236 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_width_2_side .
+_:c14n237 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:decimalLatitude .
+_:c14n238 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_description .
+_:c14n239 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_2 .
+_:c14n24 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:order .
+_:c14n240 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_1_side .
+_:c14n241 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:countryCode .
+_:c14n25 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:catalogNumber .
+_:c14n26 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:occurrenceRemarks .
+_:c14n27 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:vagina_state .
+_:c14n28 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:parity .
+_:c14n29 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:life_stage .
+_:c14n3 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:tragus_length .
+_:c14n30 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:tragus_length .
+_:c14n31 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:occurrenceRemarks .
+_:c14n32 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:year .
+_:c14n33 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:genus .
+_:c14n34 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:total_length .
+_:c14n35 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:year .
+_:c14n36 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:specificEpithet .
+_:c14n37 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_width_2_side .
+_:c14n38 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:month .
+_:c14n39 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:hind_foot_length .
+_:c14n4 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:dynamicProperties .
+_:c14n40 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:age .
+_:c14n41 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:vagina_state .
+_:c14n42 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count_2 .
+_:c14n43 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count .
+_:c14n44 a owl:Restriction ;
+	owl:allValuesFrom xsd:integer ;
+	owl:onProperty traitvalue:placental_scar_count .
+_:c14n45 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:reproductive_data .
+_:c14n46 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_length_1_side .
+_:c14n47 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:decimalLongitude .
+_:c14n48 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:molt_condition .
+_:c14n49 a owl:Restriction ;
+	owl:allValuesFrom xsd:boolean ;
+	owl:onProperty traitvalue:placental_scars_present .
+_:c14n5 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_1_side .
+_:c14n50 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:countryCode .
+_:c14n51 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:scientificName .
+_:c14n52 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_description .
+_:c14n53 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_position .
+_:c14n54 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:nipple_size .
+_:c14n55 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:total_length .
+_:c14n56 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:embryo_count .
+_:c14n57 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:nipple_count .
+_:c14n58 a owl:Restriction ;
+	owl:allValuesFrom traitvalue:EmbryoEnum ;
+	owl:onProperty traitvalue:embryo_length_measured_from .
+_:c14n59 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:vagina_state .
+_:c14n6 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:thumb_length .
+_:c14n60 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:ovary_length_1 .
+_:c14n61 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:occurrenceID .
+_:c14n62 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:thumb_length .
+_:c14n63 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_width_2_side .
+_:c14n64 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_length_2_side .
+_:c14n65 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_length_2_side .
+_:c14n66 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:hind_foot_length_includes .
+_:c14n67 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:hind_foot_length .
+_:c14n68 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:ovary_length_2_side .
+_:c14n69 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:ear_length .
+_:c14n7 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:decimalLatitude .
+_:c14n70 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_length_1 .
+_:c14n71 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:age_class .
+_:c14n72 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:ovary_description .
+_:c14n73 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:testis_width_1 .
+_:c14n74 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:institutionCode .
+_:c14n75 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:lactation .
+_:c14n76 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:molt_condition .
+_:c14n77 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:family .
+_:c14n78 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scar_count_1 .
+_:c14n79 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:lactation .
+_:c14n8 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:colors .
+_:c14n80 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:age_class .
+_:c14n81 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:placental_scar_count_2_side .
+_:c14n82 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_length_1 .
+_:c14n83 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:lactation_description .
+_:c14n84 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_length_measured_from .
+_:c14n85 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:embryo_count_males .
+_:c14n86 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:testis_width_1 .
+_:c14n87 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:family .
+_:c14n88 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ear_length .
+_:c14n89 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:ovary_length_1_side .
+_:c14n9 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:ovary_width_2_side .
+_:c14n90 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:body_mass .
+_:c14n91 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:ovary_width_2_side .
+_:c14n92 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:testis_length_1_side .
+_:c14n93 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:catalogNumber .
+_:c14n94 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:order .
+_:c14n95 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:placental_scar_count_2_side .
+_:c14n96 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty traitvalue:reproductive_data .
+_:c14n97 a owl:Restriction ;
+	owl:allValuesFrom xsd:float ;
+	owl:onProperty traitvalue:testis_length_2 .
+_:c14n98 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty traitvalue:countryCode .
+_:c14n99 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty traitvalue:placental_scar_count_1_side .
+
