@@ -29,3 +29,10 @@ temp/
 *.tmp
 *.temp
 
+
+# intermediate files created by src/test-linkml/build-owl.sh
+*.tmp.ttl
+src/test-linkml/traitvalue.ttl
+
+# editor settings
+.vscode/
