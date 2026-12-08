@@ -1,0 +1,22 @@
+[project]
+name = "trait-schema"
+version = "0.1.0"
+description = "RANGES trait-value LinkML schema and data-processing scripts"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+# Pinned to the versions known to work with the scripts in src/scripts.
+# To upgrade a library: edit the pin, then run `uv lock` and `uv sync`.
+dependencies = [
+    "click==8.5.1",
+    "git-root==0.1",
+    "linkml==1.12.1",
+    "linkml-runtime==1.12.1",
+    "numpy==2.4.6",
+    "pandas==3.1.1",
+    "pyyaml==6.0.3",
+    "rdflib==7.6.0",
+]
+
+[tool.uv]
+# This repo is a collection of scripts, not an installable package.
+package = false
