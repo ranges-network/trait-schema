@@ -32,6 +32,7 @@
       "dcterms": "http://purl.org/dc/terms/",
       "dwc": "http://rs.tdwg.org/dwc/terms/",
       "linkml": "https://w3id.org/linkml/",
+      "obo": "http://purl.obolibrary.org/obo/",
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "traitvalue": "http://purl.obolibrary.org/obo/FOVT/data#",
       "@vocab": "http://purl.obolibrary.org/obo/FOVT/data#",

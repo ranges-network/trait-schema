@@ -11,6 +11,10 @@
       "prefix_reference": "https://w3id.org/linkml/"
     },
     {
+      "prefix_prefix": "obo",
+      "prefix_reference": "http://purl.obolibrary.org/obo/"
+    },
+    {
       "prefix_prefix": "traitvalue",
       "prefix_reference": "http://purl.obolibrary.org/obo/FOVT/data#"
     },
@@ -2325,8 +2329,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "trait-value.yml",
-  "source_file_date": "2026-12-08T11:44:49",
-  "source_file_size": 38788,
+  "source_file_date": "2026-12-08T14:02:26",
+  "source_file_size": 38827,
   "@type": "SchemaDefinition",
   "@context": [
     "https://w3id.org/linkml/meta.context.jsonld",
@@ -2359,6 +2363,7 @@
       "dcterms": "http://purl.org/dc/terms/",
       "dwc": "http://rs.tdwg.org/dwc/terms/",
       "linkml": "https://w3id.org/linkml/",
+      "obo": "http://purl.obolibrary.org/obo/",
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "traitvalue": "http://purl.obolibrary.org/obo/FOVT/data#"
     },

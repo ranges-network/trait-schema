@@ -2,6 +2,7 @@ id: https://w3id.org/FOVT/linkml/traitvalue
 name: traitvalue
 prefixes:
   linkml: https://w3id.org/linkml/
+  obo: http://purl.obolibrary.org/obo/
   traitvalue: http://purl.obolibrary.org/obo/FOVT/data#
   FOVT:  http://purl.obolibrary.org/obo/FOVT_
   OBA:   http://purl.obolibrary.org/obo/OBA_
