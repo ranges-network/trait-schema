@@ -5,6 +5,7 @@ prefixes:
   traitvalue: http://purl.obolibrary.org/obo/FOVT/data#
   FOVT:  http://purl.obolibrary.org/obo/FOVT_
   OBA:   http://purl.obolibrary.org/obo/OBA_
+  OBI: http://purl.obolibrary.org/obo/OBI_
   GO:   http://purl.obolibrary.org/obo/GO_
   UBERON:   http://purl.obolibrary.org/obo/UBERON_
   PATO:   http://purl.obolibrary.org/obo/PATO_
@@ -980,7 +981,7 @@ slots:
       - FOVT:1000022 # thumb length with nail
       - FOVT:1000023 # thumb length without nail
     annotations:
-      pun_as: rdf:type owl:Class; rdfs:subClassOf OBA_0003003 # manual digit 1 length
+      pun_as: rdf:type owl:Class; rdfs:subClassOf OBA:VT0003003 # manual digit 1 length
   thumb_length_includes:
     description: >-
        The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw).
