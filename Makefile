@@ -38,7 +38,8 @@ jsonschema:
 	uv run gen-json-schema $(SOURCE_SCHEMA_DIR)/trait-value.yml > jsonschema/trait-value.schema.json
 
 owl:
-	uv run gen-owl $(SOURCE_SCHEMA_DIR)/trait-value.yml > owl/trait-value.ttl 
+	uv run gen-owl -f ttl $(SOURCE_SCHEMA_DIR)/trait-value.yml > owl/trait-value.ttl
+	uv run gen-owl -f xml $(SOURCE_SCHEMA_DIR)/trait-value.yml > owl/trait-value.owl
 
 shacl:
 	uv run gen-shacl $(SOURCE_SCHEMA_DIR)/trait-value.yml > shacl/trait-value.shacl 

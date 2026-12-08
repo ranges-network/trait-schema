@@ -127,7 +127,7 @@ Run these from the repository root. All generators read
 | `make jsonld` | `gen-jsonld` | `jsonld/trait-value.jsonld`: the schema as JSON-LD. |
 | `make jsonld-context` | `gen-jsonld-context` | `jsonld-context/trait-value.context.jsonld`: a JSON-LD context for turning JSON data into RDF. |
 | `make jsonschema` | `gen-json-schema` | `jsonschema/trait-value.schema.json`: JSON Schema for validating JSON data. |
-| `make owl` | `gen-owl` | `owl/trait-value.ttl`: the schema as an OWL ontology (Turtle). |
+| `make owl` | `gen-owl` | The schema as an OWL ontology, in two formats with the same content: `owl/trait-value.ttl` (Turtle) and `owl/trait-value.owl` (RDF/XML). |
 | `make shacl` | `gen-shacl` | `shacl/trait-value.shacl`: SHACL shapes for validating RDF data. |
 | `make field-mappings` | `src/scripts/field-mappings-info.py` | `field-mappings/field-mappings.csv`: each slot and its `related_mappings`. Reads `jsonld/trait-value.jsonld`, so run `make jsonld` first. |
 | `make clean-docs` | | Deletes generated files in `docs/` and `docs/images/` (keeps `README.md`). |

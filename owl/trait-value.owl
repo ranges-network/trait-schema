@@ -1,777 +1,2101 @@
-@prefix FOVT: <http://purl.obolibrary.org/obo/FOVT_> .
-@prefix OBA: <http://purl.obolibrary.org/obo/OBA_> .
-@prefix PATO: <http://purl.obolibrary.org/obo/PATO_> .
-@prefix UBERON: <http://purl.obolibrary.org/obo/UBERON_> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix traitvalue: <http://purl.obolibrary.org/obo/FOVT/data#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-traitvalue:TraitValue a owl:Class ;
-    rdfs:label "TraitValue" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:institutionCode ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:sex ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:occurrenceRemarks ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:nipple_count ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:body_mass_ambiguous ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:pregnancy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:hind_foot_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:testicle_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:embryo_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:nipple ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:lactation ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:nipple_count ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:decimalLongitude ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:tail_length_estimated ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:testicle_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:vagina ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:month ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:occurrenceRemarks ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:total_length_estimated ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:body_mass_ambiguous ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:occurrenceRemarks ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:occurrenceID ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:embryo_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:embryo_count ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:tail_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:order ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:institutionCode ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:occurrenceID ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:life_stage ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:embryo_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:testicle_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:tragus_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:testicle_description ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:total_length_ambiguous ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:total_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:decimalLongitude ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:countryCode ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:ear_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:body_mass ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:catalogNumber ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:hind_foot_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:integer ;
-            owl:onProperty traitvalue:year ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:testicle_description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:fieldNotes ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:tail_length_estimated ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:decimalLatitude ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:lactation ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:body_mass ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:embryo_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:hind_foot_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:family ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:family ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:body_mass_ambiguous ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:total_length_ambiguous ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:nipple ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:forearm_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:forearm_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:genus ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:occurrenceID ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:total_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:testicle_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:testicle_width ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:body_mass_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:scientificName ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:pregnancy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:hind_foot_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:lactation ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:year ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:scientificName ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:day ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:integer ;
-            owl:onProperty traitvalue:embryo_count ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:testicle_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:total_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:decimalLatitude ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:hind_foot_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:body_mass ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:stateProvince ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:stateProvince ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:hind_foot_with_claw ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:embryo_count ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:dynamicProperties ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:testicle_description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:total_length_estimated ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:testicle_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:decimalLongitude ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:tragus_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:embryo_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:institutionCode ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:day ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:hind_foot_with_claw ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:specificEpithet ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:total_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:fieldNotes ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:countryCode ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:decimalLatitude ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:ear_from_notch ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:life_stage ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:family ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:ear_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:dynamicProperties ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:ear_from_notch ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:catalogNumber ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:scientificName ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:life_stage ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:integer ;
-            owl:onProperty traitvalue:day ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:fieldNotes ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:body_mass_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:dynamicProperties ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:total_length_ambiguous ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:total_length_estimated ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:hind_foot_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:order ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:sex ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:month ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:genus ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:specificEpithet ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:hind_foot_with_claw ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:tail_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:embryo_size_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:specificEpithet ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:ear_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:tail_length_estimated ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:sex ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:body_mass_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:testicle_width ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:catalogNumber ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:tragus_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:ear_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:ear_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:total_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:integer ;
-            owl:onProperty traitvalue:nipple_count ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:boolean ;
-            owl:onProperty traitvalue:total_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:tail_length ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:genus ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:testicle_width ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:ear_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:pregnancy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:stateProvince ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:float ;
-            owl:onProperty traitvalue:tail_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:tail_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:forearm_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty traitvalue:vagina ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:vagina ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty traitvalue:countryCode ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:integer ;
-            owl:onProperty traitvalue:month ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:order ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:ear_from_notch ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:tail_length_units_inferred ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:year ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty traitvalue:nipple ] ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-<https://w3id.org/FOVT/linkml/traitvalue.owl.ttl> a owl:Ontology ;
-    rdfs:label "traitvalue" .
-
-traitvalue:body_mass a owl:DatatypeProperty ;
-    rdfs:label "body_mass" ;
-    rdfs:range xsd:float ;
-    skos:definition "The mass of specimen having the trait." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0001259 .
-
-traitvalue:body_mass_ambiguous a owl:DatatypeProperty ;
-    rdfs:label "body_mass_ambiguous" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the recorded body mass is ambiguous." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:body_mass_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "body_mass_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the body mass units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:catalogNumber a owl:DatatypeProperty ;
-    rdfs:label "catalogNumber" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:countryCode a owl:DatatypeProperty ;
-    rdfs:label "countryCode" ;
-    rdfs:range xsd:string ;
-    skos:definition "The country where the specimen with the trait was found." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:day a owl:DatatypeProperty ;
-    rdfs:label "day" ;
-    rdfs:range xsd:integer ;
-    skos:definition "The day of the month that the trait was recorded." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:decimalLatitude a owl:DatatypeProperty ;
-    rdfs:label "decimalLatitude" ;
-    rdfs:range xsd:float ;
-    skos:definition "The latitude where the specimen with the trait was found." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:decimalLongitude a owl:DatatypeProperty ;
-    rdfs:label "decimalLongitude" ;
-    rdfs:range xsd:float ;
-    skos:definition "The longitude where the specimen with the trait was found." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:dynamicProperties a owl:DatatypeProperty ;
-    rdfs:label "dynamicProperties" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:ear_from_notch a owl:DatatypeProperty ;
-    rdfs:label "ear_from_notch" ;
-    rdfs:range xsd:float ;
-    skos:definition "Length of the ear from the notch to the tip." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:ear_length a owl:DatatypeProperty ;
-    rdfs:label "ear_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of an external ear." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:0003426 .
-
-traitvalue:ear_length_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "ear_length_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the ear length units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:embryo_count a owl:DatatypeProperty ;
-    rdfs:label "embryo_count" ;
-    rdfs:range xsd:integer ;
-    skos:definition "The number of embryos observed in uterus." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch UBERON:0000995,
-        UBERON:0009098 .
-
-traitvalue:embryo_length a owl:DatatypeProperty ;
-    rdfs:label "embryo_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of an embryo." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:embryo_size_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "embryo_size_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the embryo size units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:family a owl:DatatypeProperty ;
-    rdfs:label "family" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:fieldNotes a owl:DatatypeProperty ;
-    rdfs:label "fieldNotes" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:forearm_length a owl:DatatypeProperty ;
-    rdfs:label "forearm_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of a forearm." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch FOVT:0001379 .
-
-traitvalue:genus a owl:DatatypeProperty ;
-    rdfs:label "genus" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:hind_foot_length a owl:DatatypeProperty ;
-    rdfs:label "hind_foot_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The lengh of a hindfoot." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:1000049 .
-
-traitvalue:hind_foot_length_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "hind_foot_length_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the hind foot length units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:hind_foot_with_claw a owl:DatatypeProperty ;
-    rdfs:label "hind_foot_with_claw" ;
-    rdfs:range xsd:float ;
-    skos:definition "A length measurement of a hindfoot that includes the nail." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch FOVT:0000003 .
-
-traitvalue:institutionCode a owl:DatatypeProperty ;
-    rdfs:label "institutionCode" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:lactation a owl:DatatypeProperty ;
-    rdfs:label "lactation" ;
-    rdfs:range xsd:string ;
-    skos:definition "Secretion or expression of milk from the mammary glands." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch UBERON:0001911 .
-
-traitvalue:life_stage a owl:DatatypeProperty ;
-    rdfs:label "life_stage" ;
-    rdfs:range xsd:string ;
-    skos:definition "The developmental stage of the life cycle of the organism represented." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch UBERON:0000105 .
-
-traitvalue:month a owl:DatatypeProperty ;
-    rdfs:label "month" ;
-    rdfs:range xsd:integer ;
-    skos:definition "The month that the trait was recorded." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:nipple a owl:DatatypeProperty ;
-    rdfs:label "nipple" ;
-    rdfs:range xsd:string ;
-    skos:definition "The morphology of the specimen's nipple(s)." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0006078 .
-
-traitvalue:nipple_count a owl:DatatypeProperty ;
-    rdfs:label "nipple_count" ;
-    rdfs:range xsd:integer ;
-    skos:definition "The number of nipples the specimen has." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT1000206 .
-
-traitvalue:occurrenceID a owl:DatatypeProperty ;
-    rdfs:label "occurrenceID" ;
-    rdfs:range xsd:string ;
-    skos:definition "Identifies the record that contains the trait data values." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:occurrenceRemarks a owl:DatatypeProperty ;
-    rdfs:label "occurrenceRemarks" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:order a owl:DatatypeProperty ;
-    rdfs:label "order" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:pregnancy a owl:DatatypeProperty ;
-    rdfs:label "pregnancy" ;
-    rdfs:range xsd:string ;
-    skos:definition "The specimen's uterus contains a developing embryo, fetus, or unborn offspring." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch UBERON:0000995 .
-
-traitvalue:scientificName a owl:DatatypeProperty ;
-    rdfs:label "scientificName" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:sex a owl:DatatypeProperty ;
-    rdfs:label "sex" ;
-    rdfs:range xsd:string ;
-    skos:definition "The biological sex of the specimen." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch PATO:0000047 .
-
-traitvalue:specificEpithet a owl:DatatypeProperty ;
-    rdfs:label "specificEpithet" ;
-    rdfs:range xsd:string ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:stateProvince a owl:DatatypeProperty ;
-    rdfs:label "stateProvince" ;
-    rdfs:range xsd:string ;
-    skos:definition "The state where the specimen with the trait was found." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:tail_length a owl:DatatypeProperty ;
-    rdfs:label "tail_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of the specimen's tail." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0002758 .
-
-traitvalue:tail_length_estimated a owl:DatatypeProperty ;
-    rdfs:label "tail_length_estimated" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the tail length was estimated." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:tail_length_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "tail_length_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the tail length units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:testicle_description a owl:DatatypeProperty ;
-    rdfs:label "testicle_description" ;
-    rdfs:range xsd:string ;
-    skos:definition "The morphology of a testis." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0001146 .
-
-traitvalue:testicle_length a owl:DatatypeProperty ;
-    rdfs:label "testicle_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of the long axis of testis spheroid." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch FOVT:0001057 .
-
-traitvalue:testicle_size_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "testicle_size_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the testis size units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:testicle_width a owl:DatatypeProperty ;
-    rdfs:label "testicle_width" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of the short axis of testis spheroid (perpendicular to long axis at midpoint)." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch FOVT:0001368 .
-
-traitvalue:total_length a owl:DatatypeProperty ;
-    rdfs:label "total_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "Total length of the specimen. Fish:Total length (TL) is the length of a fish measured from the tip of the snout to tip of the longest lobe of caudal fin. Measurement done with caudal fin lobes compressed and measured at midline." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0001256 .
-
-traitvalue:total_length_ambiguous a owl:DatatypeProperty ;
-    rdfs:label "total_length_ambiguous" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the total length recorded is ambiguous." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:total_length_estimated a owl:DatatypeProperty ;
-    rdfs:label "total_length_estimated" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the total length was estimated." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:total_length_units_inferred a owl:DatatypeProperty ;
-    rdfs:label "total_length_units_inferred" ;
-    rdfs:range xsd:boolean ;
-    skos:definition "Specifies if the total length units were inferred. " ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:tragus_length a owl:DatatypeProperty ;
-    rdfs:label "tragus_length" ;
-    rdfs:range xsd:float ;
-    skos:definition "The length of the specimen's tragus." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-traitvalue:vagina a owl:DatatypeProperty ;
-    rdfs:label "vagina" ;
-    rdfs:range xsd:string ;
-    skos:definition "The degree of perforation of the female vagina." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> ;
-    skos:relatedMatch OBA:VT0001139 .
-
-traitvalue:year a owl:DatatypeProperty ;
-    rdfs:label "year" ;
-    rdfs:range xsd:integer ;
-    skos:definition "The year that the trait was recorded." ;
-    skos:inScheme <https://w3id.org/FOVT/linkml/traitvalue> .
-
-
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:traitvalue="http://purl.obolibrary.org/obo/FOVT/data#" xmlns:FOVT="http://purl.obolibrary.org/obo/FOVT_" xmlns:GO="http://purl.obolibrary.org/obo/GO_" xmlns:OBA="http://purl.obolibrary.org/obo/OBA_" xmlns:OBI="http://purl.obolibrary.org/obo/OBI_" xmlns:PATO="http://purl.obolibrary.org/obo/PATO_" xmlns:UBERON="http://purl.obolibrary.org/obo/UBERON_" xmlns:dwc="http://rs.tdwg.org/dwc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:its="http://www.w3.org/2005/11/its" xmlns:linkml="https://w3id.org/linkml/">
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/FOVT/data#EarEnum">
+		<rdfs:label>ear_enum</rdfs:label>
+		<owl:unionOf rdf:nodeID="c14n141"/>
+		<skos:definition>An enumeration for body-parts ear lengths are measured from.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<linkml:permissible_values rdf:resource="http://purl.obolibrary.org/obo/UBERON_0003128"/>
+		<linkml:permissible_values rdf:resource="http://purl.obolibrary.org/obo/UBERON_0036212"/>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/FOVT/data#EmbryoEnum">
+		<rdfs:label>embryo_enum</rdfs:label>
+		<skos:definition>An enumeration for body-parts embryo lengths are measured from.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<linkml:permissible_values rdf:resource="http://purl.obolibrary.org/obo/UBERON_1000019"/>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/FOVT/data#HindFootEnum">
+		<rdfs:label>hind_foot_enum</rdfs:label>
+		<skos:definition>An enumeration for body-parts hind foot lengths are measured from.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<linkml:permissible_values rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001705"/>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ThumbEnum">
+		<rdfs:label>thumb_enum</rdfs:label>
+		<skos:definition>An enumeration for body-parts thumb lengths are measured from.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<linkml:permissible_values rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001705"/>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/FOVT/data#TraitValue">
+		<rdfs:label>TraitValue</rdfs:label>
+		<rdfs:subClassOf rdf:nodeID="c14n0"/>
+		<rdfs:subClassOf rdf:nodeID="c14n1"/>
+		<rdfs:subClassOf rdf:nodeID="c14n10"/>
+		<rdfs:subClassOf rdf:nodeID="c14n100"/>
+		<rdfs:subClassOf rdf:nodeID="c14n101"/>
+		<rdfs:subClassOf rdf:nodeID="c14n102"/>
+		<rdfs:subClassOf rdf:nodeID="c14n103"/>
+		<rdfs:subClassOf rdf:nodeID="c14n104"/>
+		<rdfs:subClassOf rdf:nodeID="c14n105"/>
+		<rdfs:subClassOf rdf:nodeID="c14n106"/>
+		<rdfs:subClassOf rdf:nodeID="c14n107"/>
+		<rdfs:subClassOf rdf:nodeID="c14n108"/>
+		<rdfs:subClassOf rdf:nodeID="c14n109"/>
+		<rdfs:subClassOf rdf:nodeID="c14n11"/>
+		<rdfs:subClassOf rdf:nodeID="c14n110"/>
+		<rdfs:subClassOf rdf:nodeID="c14n111"/>
+		<rdfs:subClassOf rdf:nodeID="c14n112"/>
+		<rdfs:subClassOf rdf:nodeID="c14n113"/>
+		<rdfs:subClassOf rdf:nodeID="c14n114"/>
+		<rdfs:subClassOf rdf:nodeID="c14n115"/>
+		<rdfs:subClassOf rdf:nodeID="c14n116"/>
+		<rdfs:subClassOf rdf:nodeID="c14n117"/>
+		<rdfs:subClassOf rdf:nodeID="c14n118"/>
+		<rdfs:subClassOf rdf:nodeID="c14n119"/>
+		<rdfs:subClassOf rdf:nodeID="c14n12"/>
+		<rdfs:subClassOf rdf:nodeID="c14n120"/>
+		<rdfs:subClassOf rdf:nodeID="c14n121"/>
+		<rdfs:subClassOf rdf:nodeID="c14n122"/>
+		<rdfs:subClassOf rdf:nodeID="c14n123"/>
+		<rdfs:subClassOf rdf:nodeID="c14n124"/>
+		<rdfs:subClassOf rdf:nodeID="c14n125"/>
+		<rdfs:subClassOf rdf:nodeID="c14n126"/>
+		<rdfs:subClassOf rdf:nodeID="c14n127"/>
+		<rdfs:subClassOf rdf:nodeID="c14n128"/>
+		<rdfs:subClassOf rdf:nodeID="c14n129"/>
+		<rdfs:subClassOf rdf:nodeID="c14n13"/>
+		<rdfs:subClassOf rdf:nodeID="c14n130"/>
+		<rdfs:subClassOf rdf:nodeID="c14n131"/>
+		<rdfs:subClassOf rdf:nodeID="c14n132"/>
+		<rdfs:subClassOf rdf:nodeID="c14n133"/>
+		<rdfs:subClassOf rdf:nodeID="c14n134"/>
+		<rdfs:subClassOf rdf:nodeID="c14n135"/>
+		<rdfs:subClassOf rdf:nodeID="c14n136"/>
+		<rdfs:subClassOf rdf:nodeID="c14n137"/>
+		<rdfs:subClassOf rdf:nodeID="c14n138"/>
+		<rdfs:subClassOf rdf:nodeID="c14n139"/>
+		<rdfs:subClassOf rdf:nodeID="c14n14"/>
+		<rdfs:subClassOf rdf:nodeID="c14n140"/>
+		<rdfs:subClassOf rdf:nodeID="c14n142"/>
+		<rdfs:subClassOf rdf:nodeID="c14n143"/>
+		<rdfs:subClassOf rdf:nodeID="c14n144"/>
+		<rdfs:subClassOf rdf:nodeID="c14n145"/>
+		<rdfs:subClassOf rdf:nodeID="c14n146"/>
+		<rdfs:subClassOf rdf:nodeID="c14n147"/>
+		<rdfs:subClassOf rdf:nodeID="c14n148"/>
+		<rdfs:subClassOf rdf:nodeID="c14n149"/>
+		<rdfs:subClassOf rdf:nodeID="c14n15"/>
+		<rdfs:subClassOf rdf:nodeID="c14n150"/>
+		<rdfs:subClassOf rdf:nodeID="c14n151"/>
+		<rdfs:subClassOf rdf:nodeID="c14n152"/>
+		<rdfs:subClassOf rdf:nodeID="c14n153"/>
+		<rdfs:subClassOf rdf:nodeID="c14n154"/>
+		<rdfs:subClassOf rdf:nodeID="c14n155"/>
+		<rdfs:subClassOf rdf:nodeID="c14n156"/>
+		<rdfs:subClassOf rdf:nodeID="c14n157"/>
+		<rdfs:subClassOf rdf:nodeID="c14n158"/>
+		<rdfs:subClassOf rdf:nodeID="c14n159"/>
+		<rdfs:subClassOf rdf:nodeID="c14n16"/>
+		<rdfs:subClassOf rdf:nodeID="c14n160"/>
+		<rdfs:subClassOf rdf:nodeID="c14n161"/>
+		<rdfs:subClassOf rdf:nodeID="c14n162"/>
+		<rdfs:subClassOf rdf:nodeID="c14n163"/>
+		<rdfs:subClassOf rdf:nodeID="c14n164"/>
+		<rdfs:subClassOf rdf:nodeID="c14n165"/>
+		<rdfs:subClassOf rdf:nodeID="c14n166"/>
+		<rdfs:subClassOf rdf:nodeID="c14n167"/>
+		<rdfs:subClassOf rdf:nodeID="c14n168"/>
+		<rdfs:subClassOf rdf:nodeID="c14n169"/>
+		<rdfs:subClassOf rdf:nodeID="c14n17"/>
+		<rdfs:subClassOf rdf:nodeID="c14n170"/>
+		<rdfs:subClassOf rdf:nodeID="c14n171"/>
+		<rdfs:subClassOf rdf:nodeID="c14n172"/>
+		<rdfs:subClassOf rdf:nodeID="c14n173"/>
+		<rdfs:subClassOf rdf:nodeID="c14n174"/>
+		<rdfs:subClassOf rdf:nodeID="c14n175"/>
+		<rdfs:subClassOf rdf:nodeID="c14n176"/>
+		<rdfs:subClassOf rdf:nodeID="c14n177"/>
+		<rdfs:subClassOf rdf:nodeID="c14n178"/>
+		<rdfs:subClassOf rdf:nodeID="c14n179"/>
+		<rdfs:subClassOf rdf:nodeID="c14n18"/>
+		<rdfs:subClassOf rdf:nodeID="c14n180"/>
+		<rdfs:subClassOf rdf:nodeID="c14n181"/>
+		<rdfs:subClassOf rdf:nodeID="c14n182"/>
+		<rdfs:subClassOf rdf:nodeID="c14n183"/>
+		<rdfs:subClassOf rdf:nodeID="c14n184"/>
+		<rdfs:subClassOf rdf:nodeID="c14n185"/>
+		<rdfs:subClassOf rdf:nodeID="c14n186"/>
+		<rdfs:subClassOf rdf:nodeID="c14n187"/>
+		<rdfs:subClassOf rdf:nodeID="c14n188"/>
+		<rdfs:subClassOf rdf:nodeID="c14n189"/>
+		<rdfs:subClassOf rdf:nodeID="c14n19"/>
+		<rdfs:subClassOf rdf:nodeID="c14n190"/>
+		<rdfs:subClassOf rdf:nodeID="c14n191"/>
+		<rdfs:subClassOf rdf:nodeID="c14n192"/>
+		<rdfs:subClassOf rdf:nodeID="c14n193"/>
+		<rdfs:subClassOf rdf:nodeID="c14n194"/>
+		<rdfs:subClassOf rdf:nodeID="c14n195"/>
+		<rdfs:subClassOf rdf:nodeID="c14n196"/>
+		<rdfs:subClassOf rdf:nodeID="c14n197"/>
+		<rdfs:subClassOf rdf:nodeID="c14n198"/>
+		<rdfs:subClassOf rdf:nodeID="c14n199"/>
+		<rdfs:subClassOf rdf:nodeID="c14n2"/>
+		<rdfs:subClassOf rdf:nodeID="c14n20"/>
+		<rdfs:subClassOf rdf:nodeID="c14n200"/>
+		<rdfs:subClassOf rdf:nodeID="c14n201"/>
+		<rdfs:subClassOf rdf:nodeID="c14n202"/>
+		<rdfs:subClassOf rdf:nodeID="c14n203"/>
+		<rdfs:subClassOf rdf:nodeID="c14n204"/>
+		<rdfs:subClassOf rdf:nodeID="c14n205"/>
+		<rdfs:subClassOf rdf:nodeID="c14n206"/>
+		<rdfs:subClassOf rdf:nodeID="c14n207"/>
+		<rdfs:subClassOf rdf:nodeID="c14n208"/>
+		<rdfs:subClassOf rdf:nodeID="c14n209"/>
+		<rdfs:subClassOf rdf:nodeID="c14n21"/>
+		<rdfs:subClassOf rdf:nodeID="c14n210"/>
+		<rdfs:subClassOf rdf:nodeID="c14n211"/>
+		<rdfs:subClassOf rdf:nodeID="c14n212"/>
+		<rdfs:subClassOf rdf:nodeID="c14n213"/>
+		<rdfs:subClassOf rdf:nodeID="c14n214"/>
+		<rdfs:subClassOf rdf:nodeID="c14n215"/>
+		<rdfs:subClassOf rdf:nodeID="c14n216"/>
+		<rdfs:subClassOf rdf:nodeID="c14n217"/>
+		<rdfs:subClassOf rdf:nodeID="c14n218"/>
+		<rdfs:subClassOf rdf:nodeID="c14n219"/>
+		<rdfs:subClassOf rdf:nodeID="c14n22"/>
+		<rdfs:subClassOf rdf:nodeID="c14n220"/>
+		<rdfs:subClassOf rdf:nodeID="c14n221"/>
+		<rdfs:subClassOf rdf:nodeID="c14n222"/>
+		<rdfs:subClassOf rdf:nodeID="c14n223"/>
+		<rdfs:subClassOf rdf:nodeID="c14n224"/>
+		<rdfs:subClassOf rdf:nodeID="c14n225"/>
+		<rdfs:subClassOf rdf:nodeID="c14n226"/>
+		<rdfs:subClassOf rdf:nodeID="c14n227"/>
+		<rdfs:subClassOf rdf:nodeID="c14n228"/>
+		<rdfs:subClassOf rdf:nodeID="c14n229"/>
+		<rdfs:subClassOf rdf:nodeID="c14n23"/>
+		<rdfs:subClassOf rdf:nodeID="c14n230"/>
+		<rdfs:subClassOf rdf:nodeID="c14n231"/>
+		<rdfs:subClassOf rdf:nodeID="c14n232"/>
+		<rdfs:subClassOf rdf:nodeID="c14n234"/>
+		<rdfs:subClassOf rdf:nodeID="c14n235"/>
+		<rdfs:subClassOf rdf:nodeID="c14n236"/>
+		<rdfs:subClassOf rdf:nodeID="c14n237"/>
+		<rdfs:subClassOf rdf:nodeID="c14n238"/>
+		<rdfs:subClassOf rdf:nodeID="c14n239"/>
+		<rdfs:subClassOf rdf:nodeID="c14n24"/>
+		<rdfs:subClassOf rdf:nodeID="c14n240"/>
+		<rdfs:subClassOf rdf:nodeID="c14n241"/>
+		<rdfs:subClassOf rdf:nodeID="c14n25"/>
+		<rdfs:subClassOf rdf:nodeID="c14n26"/>
+		<rdfs:subClassOf rdf:nodeID="c14n27"/>
+		<rdfs:subClassOf rdf:nodeID="c14n28"/>
+		<rdfs:subClassOf rdf:nodeID="c14n29"/>
+		<rdfs:subClassOf rdf:nodeID="c14n3"/>
+		<rdfs:subClassOf rdf:nodeID="c14n30"/>
+		<rdfs:subClassOf rdf:nodeID="c14n31"/>
+		<rdfs:subClassOf rdf:nodeID="c14n32"/>
+		<rdfs:subClassOf rdf:nodeID="c14n33"/>
+		<rdfs:subClassOf rdf:nodeID="c14n34"/>
+		<rdfs:subClassOf rdf:nodeID="c14n35"/>
+		<rdfs:subClassOf rdf:nodeID="c14n36"/>
+		<rdfs:subClassOf rdf:nodeID="c14n37"/>
+		<rdfs:subClassOf rdf:nodeID="c14n38"/>
+		<rdfs:subClassOf rdf:nodeID="c14n39"/>
+		<rdfs:subClassOf rdf:nodeID="c14n4"/>
+		<rdfs:subClassOf rdf:nodeID="c14n40"/>
+		<rdfs:subClassOf rdf:nodeID="c14n41"/>
+		<rdfs:subClassOf rdf:nodeID="c14n42"/>
+		<rdfs:subClassOf rdf:nodeID="c14n43"/>
+		<rdfs:subClassOf rdf:nodeID="c14n44"/>
+		<rdfs:subClassOf rdf:nodeID="c14n45"/>
+		<rdfs:subClassOf rdf:nodeID="c14n46"/>
+		<rdfs:subClassOf rdf:nodeID="c14n47"/>
+		<rdfs:subClassOf rdf:nodeID="c14n48"/>
+		<rdfs:subClassOf rdf:nodeID="c14n49"/>
+		<rdfs:subClassOf rdf:nodeID="c14n5"/>
+		<rdfs:subClassOf rdf:nodeID="c14n50"/>
+		<rdfs:subClassOf rdf:nodeID="c14n51"/>
+		<rdfs:subClassOf rdf:nodeID="c14n52"/>
+		<rdfs:subClassOf rdf:nodeID="c14n53"/>
+		<rdfs:subClassOf rdf:nodeID="c14n54"/>
+		<rdfs:subClassOf rdf:nodeID="c14n55"/>
+		<rdfs:subClassOf rdf:nodeID="c14n56"/>
+		<rdfs:subClassOf rdf:nodeID="c14n57"/>
+		<rdfs:subClassOf rdf:nodeID="c14n58"/>
+		<rdfs:subClassOf rdf:nodeID="c14n59"/>
+		<rdfs:subClassOf rdf:nodeID="c14n6"/>
+		<rdfs:subClassOf rdf:nodeID="c14n60"/>
+		<rdfs:subClassOf rdf:nodeID="c14n61"/>
+		<rdfs:subClassOf rdf:nodeID="c14n62"/>
+		<rdfs:subClassOf rdf:nodeID="c14n63"/>
+		<rdfs:subClassOf rdf:nodeID="c14n64"/>
+		<rdfs:subClassOf rdf:nodeID="c14n65"/>
+		<rdfs:subClassOf rdf:nodeID="c14n66"/>
+		<rdfs:subClassOf rdf:nodeID="c14n67"/>
+		<rdfs:subClassOf rdf:nodeID="c14n68"/>
+		<rdfs:subClassOf rdf:nodeID="c14n69"/>
+		<rdfs:subClassOf rdf:nodeID="c14n7"/>
+		<rdfs:subClassOf rdf:nodeID="c14n70"/>
+		<rdfs:subClassOf rdf:nodeID="c14n71"/>
+		<rdfs:subClassOf rdf:nodeID="c14n72"/>
+		<rdfs:subClassOf rdf:nodeID="c14n73"/>
+		<rdfs:subClassOf rdf:nodeID="c14n74"/>
+		<rdfs:subClassOf rdf:nodeID="c14n75"/>
+		<rdfs:subClassOf rdf:nodeID="c14n76"/>
+		<rdfs:subClassOf rdf:nodeID="c14n77"/>
+		<rdfs:subClassOf rdf:nodeID="c14n78"/>
+		<rdfs:subClassOf rdf:nodeID="c14n79"/>
+		<rdfs:subClassOf rdf:nodeID="c14n8"/>
+		<rdfs:subClassOf rdf:nodeID="c14n80"/>
+		<rdfs:subClassOf rdf:nodeID="c14n81"/>
+		<rdfs:subClassOf rdf:nodeID="c14n82"/>
+		<rdfs:subClassOf rdf:nodeID="c14n83"/>
+		<rdfs:subClassOf rdf:nodeID="c14n84"/>
+		<rdfs:subClassOf rdf:nodeID="c14n85"/>
+		<rdfs:subClassOf rdf:nodeID="c14n86"/>
+		<rdfs:subClassOf rdf:nodeID="c14n87"/>
+		<rdfs:subClassOf rdf:nodeID="c14n88"/>
+		<rdfs:subClassOf rdf:nodeID="c14n89"/>
+		<rdfs:subClassOf rdf:nodeID="c14n9"/>
+		<rdfs:subClassOf rdf:nodeID="c14n90"/>
+		<rdfs:subClassOf rdf:nodeID="c14n91"/>
+		<rdfs:subClassOf rdf:nodeID="c14n92"/>
+		<rdfs:subClassOf rdf:nodeID="c14n93"/>
+		<rdfs:subClassOf rdf:nodeID="c14n94"/>
+		<rdfs:subClassOf rdf:nodeID="c14n95"/>
+		<rdfs:subClassOf rdf:nodeID="c14n96"/>
+		<rdfs:subClassOf rdf:nodeID="c14n97"/>
+		<rdfs:subClassOf rdf:nodeID="c14n98"/>
+		<rdfs:subClassOf rdf:nodeID="c14n99"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:Class>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#age">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf PATO:0000011</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>age</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>A general description of the age.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0000011"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0001486"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#age_class">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000105</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>age_class</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The age class, reproductive stage, life stage of the biological individual (e.g., juvenile, adult, eft, nymph, etc.).         </skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000105"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#body_mass">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001259</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>body_mass</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The mass of the body.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001259"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#calcar_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000000</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>calcar_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>Length of a spur of cartilage arising from inner side of ankle and running along part of outer interfemoral membrane in bats.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000000"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0010869"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#catalogNumber">
+		<rdfs:label>catalogNumber</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#colors">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf PATO:0000014</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>colors</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>A description of colors.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0000014"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#countryCode">
+		<rdfs:label>countryCode</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The country where the specimen with the trait was found.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#day">
+		<rdfs:label>day</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The day of the month that the trait was recorded.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#decimalLatitude">
+		<rdfs:label>decimalLatitude</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The latitude where the specimen with the trait was found.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#decimalLongitude">
+		<rdfs:label>decimalLongitude</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The longitude where the specimen with the trait was found.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#dynamicProperties">
+		<rdfs:label>dynamicProperties</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ear_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:0003426</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ear_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of the external ear.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0000005"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0000011"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0003426"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001690"/>
+	</rdf:Description>
+	<owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from">
+		<rdfs:label>ear_length_measured_from</rdfs:label>
+		<rdfs:range rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EarEnum"/>
+		<skos:definition>The position of the external ear from which the length was measured (typically from either the crown of head or the notch of ear to the tip of ear).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0000005"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0000011"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0003426"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001690"/>
+	</owl:ObjectProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000002</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of embryos observed in uterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000002</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of embryos observed in one horn of uterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0002247</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of the uterus where embryo(s) were observed.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0002247"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000002</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of embryos observed in one horn of uterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0002247</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of the uterus where embryo(s) were observed.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0002247"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000016</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_females</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of embryos that are female. </skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000016"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000017</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_count_males</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of embryos that are male.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000017"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0009098"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000010</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>embryo_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of the embryo.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000008"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000009"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000010"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+	</rdf:Description>
+	<owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from">
+		<rdfs:label>embryo_length_measured_from</rdfs:label>
+		<rdfs:range rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EmbryoEnum"/>
+		<skos:definition>Positions of embryos from which the length was measured (crown of head to rump).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000008"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000009"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000010"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000922"/>
+	</owl:ObjectProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#family">
+		<rdfs:label>family</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#fieldNotes">
+		<rdfs:label>fieldNotes</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#forearm_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001379</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>forearm_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of forelimb from the elbow and the wrist.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001379"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#genus">
+		<rdfs:label>genus</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:1000049</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>hind_foot_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of hindfoot.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000049"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0002387"/>
+	</rdf:Description>
+	<owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes">
+		<rdfs:label>hind_foot_length_includes</rdfs:label>
+		<rdfs:range rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#HindFootEnum"/>
+		<skos:definition>The part(s) included in the hind_foot_length measurement (typically from the back of the ankle to either the base or tip of the longest claw). </skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000049"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0002387"/>
+	</owl:ObjectProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#institutionCode">
+		<rdfs:label>institutionCode</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#lactation">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf GO:0007595</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>lactation</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>Secreting or expressing milk from the mammary gland(s).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0007595"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001911"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#lactation_description">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001882</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>lactation_description</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>A description of the secretion or expression of milk from the mammary glands.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0007595"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001882"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001911"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#life_stage">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000105</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>life_stage</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The developmental stage of the life cycle of the organism represented.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0000011"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0001486"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000105"/>
+		<skos:relatedMatch rdf:resource="http://rs.tdwg.org/dwc/terms/lifeStage"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#molt_condition">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0000427</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>molt_condition</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>A description of molt stage or condition.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0022404"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0042303"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0044851"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0000427"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#month">
+		<rdfs:label>month</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The month that the trait was recorded.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#nipple_count">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT1000206</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>nipple_count</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of nipples observed.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT1000206"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#nipple_description">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0006078</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>nipple_description</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The state or condition of the nipple(s).  </skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0002334"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0002336"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0006078"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0100028"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT1000205"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT1000206"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001911"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#nipple_size">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:0002334</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>nipple_size</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The degree of lactational enlargement of the female nipple(s).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0002334"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0006078"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0100028"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT1000205"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#numeric_age">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf PATO:0001486</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>numeric_age</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The age of specimen given as a numeric value plus units.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0000011"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0001486"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#occurrenceID">
+		<rdfs:label>occurrenceID</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>Identifies the record that contains the trait data values.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#occurrenceRemarks">
+		<rdfs:label>occurrenceRemarks</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#order">
+		<rdfs:label>order</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_description">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001126</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_description</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The state or condition of the ovary(ies).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001062"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001063"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001064"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001371"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000545"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001127"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0010375"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT1000641"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001062</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_length_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of an ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001062"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001063"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001064"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000545"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001127"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000992</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_length_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001062"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001063"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001064"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001062</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_length_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of an ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001062"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001063"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001064"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000545"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001127"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000992</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_length_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001062"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001063"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001064"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001371</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_width_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The width of an ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001371"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000545"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001127"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000992</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_width_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001371"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001371</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_width_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The width of an ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001371"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000545"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001127"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000992</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>ovary_width_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the ovary.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001371"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001126"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000992"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#parity">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf PATO:0002370</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>parity</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The number of times that a viviparous organism has given birth.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0007565"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBI_0002394"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0002370"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000019</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scar_count</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>Number of placental scars observed in uterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000019</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scar_count_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>Number of placental scars observed in one horn of the uterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000024</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scar_count_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of the placenta on which placental scars are observed.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000024"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000019</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scar_count_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>Number of placental scars observed in one horn of theuterus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000024</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scar_count_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of the placenta on which placental scars are observed.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000024"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001711</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>placental_scars_present</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+		<skos:definition>A description of the presence of sites of former embryo implantation in the uterus, appearing as pigmented areas.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000018"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000019"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001711"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#pregnancy">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf GO:0007565</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>pregnancy</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>Contains a developing embryo, fetus, or unborn offspring.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0007565"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBI_0002394"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000995"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#reproductive_data">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000005</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>reproductive_data</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>A general description of reproductive data.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000005"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#scientificName">
+		<rdfs:label>scientificName</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#sex">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf PATO:0000047</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>sex</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The sex of the organism.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/PATO_0000047"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000990"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#specificEpithet">
+		<rdfs:label>specificEpithet</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#stateProvince">
+		<rdfs:label>stateProvince</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The state where the specimen with the trait was found.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#tail_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0002758</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>tail_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of tail vertebrae.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0002758"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0003456"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0002415"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_description">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001146</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_description</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The state or condition of the testes.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001057"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001058"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001059"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001368"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000006"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000007"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0004147"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000079"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001057</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_length_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of the long axis of one male gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001057"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001058"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001059"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000473</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_length_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001057"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001057</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_length_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of the long axis of one male gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001057"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001058"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001059"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000473</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_length_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001057"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_position">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:1000107</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_position</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>Degree of descent of the male gonad(s).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001368</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_width_1</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The width of the short axis of one male gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001368"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000006"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000007"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000473</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_width_1_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001368"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:0001368</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_width_2</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The width of the short axis of one male gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001368"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000006"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000007"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf UBERON:0000473</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>testis_width_2_side</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The side of location of the gonad spheroid.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_0001368"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_1000107"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001146"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000473"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#thumb_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0003003</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>thumb_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of first digit of forelimb (pollex). </skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000022"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000023"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0003003"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001463"/>
+	</rdf:Description>
+	<owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes">
+		<rdfs:label>thumb_length_includes</rdfs:label>
+		<rdfs:range rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ThumbEnum"/>
+		<skos:definition>The part(s) included in the thumb_length measurement (typically from the base of the thumb to either the base of the thumb claw or the tip of the thumb claw).</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000022"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000023"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0003003"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0001463"/>
+	</owl:ObjectProperty>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#total_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001256</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>total_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The anterior-posterior length of the body from the tip of the snout to the end of the tail vertebrae.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000008"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000009"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000010"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001256"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#tragus_length">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf FOVT:1000001</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>tragus_length</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<skos:definition>The length of a pointed eminence of the external ear, situated in front of the concha, and projecting backward over the meatus.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000001"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_0003232"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0010887"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="http://purl.obolibrary.org/obo/FOVT/data#vagina_state">
+		<traitvalue:pun_as>rdf:type owl:Class; rdfs:subClassOf OBA:VT0001139</traitvalue:pun_as>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+		<rdfs:label>vagina_state</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<skos:definition>The state or condition of the vagina.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/FOVT_1000012"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0001139"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/OBA_VT0003531"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000474"/>
+		<skos:relatedMatch rdf:resource="http://purl.obolibrary.org/obo/UBERON_0000996"/>
+	</rdf:Description>
+	<owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/FOVT/data#year">
+		<rdfs:label>year</rdfs:label>
+		<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<skos:definition>The year that the trait was recorded.</skos:definition>
+		<skos:inScheme rdf:resource="https://w3id.org/FOVT/linkml/traitvalue"/>
+	</owl:DatatypeProperty>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/UBERON_0001705">
+		<rdfs:label>claw</rdfs:label>
+		<rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#HindFootEnum"/>
+		<rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ThumbEnum"/>
+		<skos:definition>A horn-like keratin structure covering the dorsal aspect of the terminal phalanges of fingers and toes.</skos:definition>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/UBERON_0003128">
+		<rdfs:label>crown</rdfs:label>
+		<rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EarEnum"/>
+		<skos:definition>Upper portion of the skull that excludes the mandible (when present in the organism), specifically the point where the cranium meets the ear toward the top of the skull.</skos:definition>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/UBERON_0036212">
+		<rdfs:label>notch</rdfs:label>
+		<rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EarEnum"/>
+		<skos:definition>A surface structure that is the narrowed downward continuation of the conchal space bounded anteriorly by the borders of the tragus, posteriorly by theantitragus, and along its lower lateral margins and inferior boundary by the connection between the first two.</skos:definition>
+	</owl:Class>
+	<owl:Class rdf:about="http://purl.obolibrary.org/obo/UBERON_1000019">
+		<rdfs:label>crown</rdfs:label>
+		<rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EmbryoEnum"/>
+		<skos:definition>The top of the head.</skos:definition>
+	</owl:Class>
+	<owl:Ontology rdf:about="https://w3id.org/FOVT/linkml/traitvalue.owl.ttl">
+		<rdfs:label>traitvalue</rdfs:label>
+	</owl:Ontology>
+	<owl:Restriction rdf:nodeID="c14n0">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceID"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n1">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n10">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n100">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n101">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#parity"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n102">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n103">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n104">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#catalogNumber"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n105">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_position"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n106">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n107">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#sex"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n108">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n109">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#sex"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n11">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#parity"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n110">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n111">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n112">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n113">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#year"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n114">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#calcar_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n115">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n116">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#calcar_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n117">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#specificEpithet"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n118">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n119">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n12">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_size"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n120">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n121">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#numeric_age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n122">
+		<owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#HindFootEnum"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n123">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n124">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#life_stage"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n125">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n126">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n127">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n128">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n129">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#colors"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n13">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#total_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n130">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n131">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_size"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n132">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#forearm_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n133">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#molt_condition"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n134">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n135">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n136">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n137">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#family"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n138">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n139">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n14">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n140">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#forearm_length"/>
+	</owl:Restriction>
+	<rdf:Description rdf:nodeID="c14n141">
+		<rdf:first rdf:resource="http://purl.obolibrary.org/obo/UBERON_0003128"/>
+		<rdf:rest rdf:nodeID="c14n233"/>
+	</rdf:Description>
+	<owl:Restriction rdf:nodeID="c14n142">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n143">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n144">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#pregnancy"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n145">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#forearm_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n146">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n147">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n148">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n149">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#numeric_age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n15">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n150">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n151">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n152">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n153">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#dynamicProperties"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n154">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n155">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#month"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n156">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tragus_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n157">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n158">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n159">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#fieldNotes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n16">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#colors"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n160">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n161">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_position"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n162">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n163">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n164">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n165">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n166">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#pregnancy"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n167">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n168">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n169">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#fieldNotes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n17">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#genus"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n170">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#genus"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n171">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n172">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n173">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n174">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n175">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n176">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#life_stage"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n177">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#reproductive_data"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n178">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n179">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#scientificName"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n18">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n180">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#day"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n181">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n182">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#numeric_age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n183">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#stateProvince"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n184">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n185">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#stateProvince"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n186">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLatitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n187">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#sex"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n188">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n189">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#institutionCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n19">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n190">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n191">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tail_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n192">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#body_mass"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n193">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n194">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n195">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n196">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tail_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n197">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#day"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n198">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#body_mass"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n199">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#order"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n2">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n20">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n200">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n201">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceRemarks"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n202">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n203">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n204">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n205">
+		<owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ThumbEnum"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n206">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n207">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n208">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tail_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n209">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n21">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n210">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#dynamicProperties"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n211">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n212">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceID"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n213">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#calcar_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n214">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#stateProvince"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n215">
+		<owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EarEnum"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n216">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age_class"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n217">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n218">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#institutionCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n219">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n22">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#month"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n220">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLongitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n221">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n222">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#specificEpithet"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n223">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n224">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n225">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#pregnancy"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n226">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#scientificName"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n227">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n228">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_females"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n229">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n23">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLongitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n230">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#fieldNotes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n231">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n232">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count"/>
+	</owl:Restriction>
+	<rdf:Description rdf:nodeID="c14n233">
+		<rdf:first rdf:resource="http://purl.obolibrary.org/obo/UBERON_0036212"/>
+		<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	</rdf:Description>
+	<owl:Restriction rdf:nodeID="c14n234">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n235">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#day"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n236">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n237">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLatitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n238">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n239">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n24">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#order"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n240">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n241">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#countryCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n25">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#catalogNumber"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n26">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceRemarks"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n27">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#vagina_state"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n28">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#parity"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n29">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#life_stage"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n3">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tragus_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n30">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#tragus_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n31">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceRemarks"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n32">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#year"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n33">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#genus"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n34">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#total_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n35">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#year"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n36">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#specificEpithet"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n37">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n38">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#month"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n39">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n4">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#dynamicProperties"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n40">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n41">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#vagina_state"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n42">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n43">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n44">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n45">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#reproductive_data"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n46">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n47">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLongitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n48">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#molt_condition"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n49">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scars_present"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n5">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n50">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#countryCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n51">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#scientificName"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n52">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n53">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_position"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n54">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_size"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n55">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#total_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n56">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n57">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#nipple_count"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n58">
+		<owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#EmbryoEnum"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n59">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#vagina_state"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n6">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n60">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n61">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#occurrenceID"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n62">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#thumb_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n63">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n64">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n65">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n66">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length_includes"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n67">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#hind_foot_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n68">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n69">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n7">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#decimalLatitude"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n70">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n71">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age_class"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n72">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n73">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n74">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#institutionCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n75">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n76">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#molt_condition"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n77">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#family"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n78">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n79">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n8">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#colors"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n80">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#age_class"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n81">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n82">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n83">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#lactation_description"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n84">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_length_measured_from"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n85">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#embryo_count_males"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n86">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_width_1"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n87">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#family"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n88">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ear_length"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n89">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n9">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n90">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#body_mass"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n91">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#ovary_width_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n92">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_1_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n93">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#catalogNumber"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n94">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#order"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n95">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_2_side"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n96">
+		<owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</owl:minCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#reproductive_data"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n97">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#testis_length_2"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n98">
+		<owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:maxCardinality>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#countryCode"/>
+	</owl:Restriction>
+	<owl:Restriction rdf:nodeID="c14n99">
+		<owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+		<owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/FOVT/data#placental_scar_count_1_side"/>
+	</owl:Restriction>
+</rdf:RDF>
