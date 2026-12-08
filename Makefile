@@ -2,6 +2,9 @@ DOCDIR = docs
 SRC = src
 SOURCE_SCHEMA_DIR = src/schema
 
+# these targets are commands, not files (several share a name with a directory)
+.PHONY: gendoc clean-docs products jsonld jsonld-context jsonschema owl shacl field-mappings clean-products
+
 # --- schema documentation --- #
 gendoc: $(DOCDIR)
 # copy existing files if they exist 
